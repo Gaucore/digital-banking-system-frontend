@@ -1,3 +1,4 @@
+import { DialogService } from './../../../../shared/components/dialogs/dialog.service';
 import { Component } from '@angular/core';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 import { PageCard } from '../../../../shared/components/page-card/page-card';
@@ -12,12 +13,23 @@ import { EmptyState } from '../../../../shared/components/empty-state/empty-stat
 
 @Component({
   selector: 'app-employee-dashboard',
-  imports: [CommonModule, PageHeader, StatCard, PageCard, StatusBadge, TableToolbar, DataTable, Loading, EmptyState],
+  imports: [
+    CommonModule,
+    PageHeader,
+    StatCard,
+    PageCard,
+    StatusBadge,
+    TableToolbar,
+    DataTable,
+    Loading,
+    EmptyState,
+  ],
   templateUrl: './employee-dashboard.html',
   styleUrl: './employee-dashboard.scss',
 })
 export class EmployeeDashboard {
-  
+  constructor(private dialogService: DialogService) {}
+
   onSearch(keyword: string) {
     console.log(keyword);
   }
@@ -78,7 +90,13 @@ export class EmployeeDashboard {
   }
 
   loading = false;
-  
 
- 
+  Delete() {
+    this.dialogService
+      .confirm('Delete Customer', 'Are you sure you want to delete this customer?')
+      .subscribe((result) => {
+        if (result) {
+        }
+      });
+  }
 }
