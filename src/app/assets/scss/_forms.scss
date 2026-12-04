@@ -1,0 +1,15 @@
+@use './colors';
+@use './variables';
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid colors.$border;
+  border-radius: variables.$input-radius;
+  outline: none;
+  transition: variables.$transition;
+}
+
+.form-control:focus {
+  border-color: colors.$primary;
+}

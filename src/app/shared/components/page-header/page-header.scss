@@ -1,0 +1,25 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-info h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.page-info p {
+  margin-top: 6px;
+  color: #64748B;
+  font-size: 14px;
+}
+
+.page-actions {
+  display: flex;
+  gap: 10px;
+}
+

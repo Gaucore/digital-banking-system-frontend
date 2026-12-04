@@ -1,0 +1,13 @@
+<div class="stat-card">
+  <div class="icon">
+    <mat-icon>{{ icon() }}</mat-icon>
+  </div>
+
+  <div class="content">
+    <h4>{{ title() }}</h4>
+    <h2>{{ value() }}</h2>
+    @if (subtitle()) {
+      <p>{{ subtitle() }}</p>
+    }
+  </div>
+</div>

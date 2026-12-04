@@ -1,0 +1,17 @@
+@use '../../../assets/scss/spacing' as s;
+
+.toolbar {
+  display: flex;
+  gap: s.$space-3;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: s.$space-5;
+}
+
+.toolbar input {
+  width: 300px;
+}
+
+.toolbar select {
+  width: 180px;
+}

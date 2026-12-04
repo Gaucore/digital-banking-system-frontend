@@ -1,0 +1,42 @@
+<div class="sidebar" [class.collapsed]="layoutService.sidebarCollapsed()">
+  <div class="logo">
+    @if (!layoutService.sidebarCollapsed()) {
+      <span>🏦 Digital Banking</span>
+    } @else {
+      <span>🏦</span>
+    }
+  </div>
+  <div class="menu">
+    @for (item of menu; track item.title) {
+      <div class="menu-item">
+        <div class="menu-header" (click)="toggle(item)">
+          <div>
+            <span class="material-icons">
+              {{ item.icon }}
+            </span>
+            @if (!layoutService.sidebarCollapsed()) {
+              {{ item.title }}
+            }
+          </div>
+          @if (item.children) {
+            <span class="material-icons">
+              {{ item.expanded ? 'expand_less' : 'expand_more' }}
+            </span>
+          }
+        </div>
+        @if (item.expanded && !layoutService.sidebarCollapsed()) {
+          <div class="submenu">
+            @for (child of item.children; track child.title) {
+              <div class="submenu-item">
+                <span class="material-icons">
+                  {{ child.icon }}
+                </span>
+                {{ child.title }}
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

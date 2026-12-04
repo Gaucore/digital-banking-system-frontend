@@ -1,0 +1,9 @@
+@use '../../../assets/scss/colors' as colors;
+@use '../../../assets/scss/mixins' as mixins;
+@use '../../../assets/scss/spacing' as spacing;
+
+.page-card {
+  @include mixins.card;
+  padding: spacing.$space-6;
+  background: colors.$white;
+}

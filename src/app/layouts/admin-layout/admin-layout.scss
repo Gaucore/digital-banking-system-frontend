@@ -1,0 +1,20 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  background: #f5f7fa;
+}
+
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  background: #f5f6fa;
+}

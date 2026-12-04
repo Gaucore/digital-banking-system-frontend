@@ -1,0 +1,22 @@
+<header class="navbar">
+  <div class="left">
+    <button class="menu-btn" (click)="layoutService.toggleSidebar()">☰</button>
+    <span class="title">Digital Banking System</span>
+  </div>
+
+  <div class="right">
+    <input placeholder="Search..." />
+
+    <span class="material-icons notification"> notifications </span>
+
+    <img src="assets/images/user.png" class="avatar" />
+
+    <span>Gautam</span>
+
+    <!-- Add Logout Button Here -->
+    <button class="logout-btn" (click)="logout()">
+      <span class="material-icons">logout</span>
+      Logout
+    </button>
+  </div>
+</header>

@@ -1,0 +1,15 @@
+@use './colors' as c;
+@use './variables' as v;
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin card {
+  background: c.$white;
+  border: 1px solid c.$border;
+  border-radius: v.$card-radius;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,56 @@
+@use '../../../assets/scss/colors' as c;
+@use '../../../assets/scss/spacing' as s;
+@use '../../../assets/scss/variables' as v;
+@use '../../../assets/scss/mixins' as m;
+
+.stat-card {
+  @include m.card;
+  display: flex;
+  align-items: center;
+  gap: s.$space-5;
+  padding: s.$space-6;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: c.$primary-light;
+  color: c.$primary;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+}
+
+.content {
+  flex: 1;
+}
+
+.content h4 {
+  margin: 0;
+  color: c.$text-secondary;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.content h2 {
+  margin: 8px 0;
+  color: c.$text-primary;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.content p {
+  margin: 0;
+  color: c.$text-muted;
+  font-size: 13px;
+}
+
+
+.icon mat-icon {
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+

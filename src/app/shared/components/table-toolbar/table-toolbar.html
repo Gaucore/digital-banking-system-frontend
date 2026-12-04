@@ -1,0 +1,27 @@
+<div class="toolbar">
+  <input
+    class="form-control"
+    [(ngModel)]="keyword"
+    [placeholder]="placeholder()"
+    (input)="onSearch()"
+  />
+
+  @if (showStatus()) {
+    <select class="form-control">
+      <option>All Status</option>
+      <option>ACTIVE</option>
+      <option>PENDING</option>
+      <option>REJECTED</option>
+    </select>
+  }
+
+  @if (showRefresh()) {
+    <button class="btn-primary" (click)="refresh.emit()">Refresh</button>
+  }
+
+  @if (showExport()) {
+    <button class="btn-primary" (click)="export.emit()">Export</button>
+  }
+
+  <ng-content></ng-content>
+</div>

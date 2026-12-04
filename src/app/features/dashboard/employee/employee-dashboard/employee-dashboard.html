@@ -1,0 +1,40 @@
+<app-page-card>
+  <app-page-header title="Employee Dashboard" subtitle="Welcome back,Employee"> </app-page-header>
+  <div class="dashboard-grid">
+    <app-stat-card title="Customers" value="1250" icon="groups"> </app-stat-card>
+    <app-stat-card title="Accounts" value="3200" icon="account_balance"> </app-stat-card>
+    <app-stat-card title="Transactions" value="8456" icon="receipt_long"> </app-stat-card>
+    <app-stat-card title="Loans" value="24" icon="payments"> </app-stat-card>
+  </div>
+  <div class="my-3"></div>
+  <div class="dashbaord-status">
+    <app-status-badge status="ACTIVE"></app-status-badge>
+    <br /><br />
+    <app-status-badge status="PENDING"></app-status-badge>
+    <br /><br />
+    <app-status-badge status="APPROVED"></app-status-badge>
+    <br /><br />
+    <app-status-badge status="REJECTED"></app-status-badge>
+    <br /><br />
+    <app-status-badge status="CLOSED"></app-status-badge>
+  </div>
+  <div class="my-4"></div>
+  <app-table-toolbar placeholder="Search Customer" [showExport]="true" [showStatus]="true">
+    <button class="btn-primary">Add Customer</button>
+  </app-table-toolbar>
+
+  @if (loading) {
+    <app-loading message="Loading Customers..."> </app-loading>
+  } @else if (customers.length === 0) {
+    <app-empty-state title="No Customers Found" message="Create your first customer.">
+      <button class="btn-primary">Add Customer</button>
+    </app-empty-state>
+  } @else {
+    <app-data-table
+      [columnDefs]="customerColumns"
+      [rowData]="customers"
+      (rowClicked)="viewCustomer($event)"
+    >
+    </app-data-table>
+  }
+</app-page-card>
