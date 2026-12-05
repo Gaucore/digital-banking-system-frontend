@@ -1,0 +1,66 @@
+<mat-form-field appearance="outline">
+  <mat-label>
+    {{ label() }}
+  </mat-label>
+
+  @if (prefixIcon()) {
+    <mat-icon matPrefix>
+      {{ prefixIcon() }}
+    </mat-icon>
+  }
+
+  <!-- <input
+    matInput
+    [type]="inputType"
+    [placeholder]="placeholder()"
+    [value]="value"
+    [readonly]="readonly()"
+    [required]="required()"
+    [disabled]="disabled"
+    [maxLength]="maxLength()"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  /> -->
+  <input
+    matInput
+    [type]="inputType"
+    [placeholder]="placeholder()"
+    [value]="value ?? ''"
+    [readonly]="readonly()"
+    [required]="required()"
+    [disabled]="disabled"
+    [attr.maxlength]="maxLength() ?? null"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  />
+
+  @if (suffixIcon()) {
+    <mat-icon matSuffix>
+      {{ suffixIcon() }}
+    </mat-icon>
+  }
+
+  @if (type() === 'password' && showPasswordToggle()) {
+    <button mat-icon-button matSuffix type="button" (click)="togglePassword()">
+      <mat-icon>
+        {{ hidePassword ? 'visibility' : 'visibility_off' }}
+      </mat-icon>
+    </button>
+  }
+
+  @if (clearable() && value) {
+    <button mat-icon-button matSuffix type="button" (click)="value = ''; onChange('')">
+      <mat-icon> close </mat-icon>
+    </button>
+  }
+
+  @if (hint()) {
+    <mat-hint>
+      {{ hint() }}
+    </mat-hint>
+  }
+
+  @if (counter()) {
+    <mat-hint align="end"> {{ value?.length || 0 }} / {{ maxLength() }} </mat-hint>
+  }
+</mat-form-field>

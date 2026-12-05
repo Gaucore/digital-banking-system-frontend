@@ -51,6 +51,24 @@ export const routes: Routes = [
             (m) => m.EmployeeDashboard,
           ),
       },
+      {
+        path: 'customers',
+        loadComponent: () =>
+          import('./features/customer/pages/customer-list/customer-list').then(
+            (m) => m.CustomerList,
+          ),
+      },
+
+      {
+        path: 'customers/add',
+        loadComponent: () =>
+          import('./features/customer/pages/customer-add/customer-add').then((m) => m.CustomerAdd),
+      },
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full',
+      },
     ],
   },
 

@@ -18,9 +18,35 @@
     <br /><br />
     <app-status-badge status="CLOSED"></app-status-badge>
   </div>
+
+  <div class="row">
+    <div class="col-2">
+      <app-form-field label="First Name" placeholder="Enter First Name" formControlName="firstName">
+      </app-form-field>
+    </div>
+    <div class="col-2">
+      <app-form-field
+        label="Password"
+        type="password"
+        prefixIcon="lock"
+        placeholder="Enter Password"
+        formControlName="password"
+      >
+      </app-form-field>
+      
+    </div>
+    <div class="col-2">
+      <app-form-field label="Mobile" type="tel" prefixIcon="call" formControlName="mobile">
+      </app-form-field>
+    </div>
+    <div class="col-3">
+      <app-form-select label="Gender" [options]="genderOptions" formControlName="gender">
+      </app-form-select>
+    </div>
+  </div>
   <div class="my-4"></div>
   <app-table-toolbar placeholder="Search Customer" [showExport]="true" [showStatus]="true">
-    <button class="btn-primary" >Add Customer</button>
+    <button class="btn-primary">Add Customer</button>
   </app-table-toolbar>
 
   @if (loading) {

@@ -6,33 +6,50 @@
       <span>🏦</span>
     }
   </div>
+
   <div class="menu">
     @for (item of menu; track item.title) {
       <div class="menu-item">
-        <div class="menu-header" (click)="toggle(item)">
-          <div>
+        <!-- Main Menu -->
+        <div
+          class="menu-header"
+          [routerLink]="!item.children ? item.route : null"
+          routerLinkActive="active"
+          (click)="item.children ? toggle(item) : null"
+        >
+          <div class="menu-title">
             <span class="material-icons">
               {{ item.icon }}
             </span>
+
             @if (!layoutService.sidebarCollapsed()) {
-              {{ item.title }}
+              <span>{{ item.title }}</span>
             }
           </div>
-          @if (item.children) {
-            <span class="material-icons">
+
+          @if (item.children && !layoutService.sidebarCollapsed()) {
+            <span class="material-icons arrow">
               {{ item.expanded ? 'expand_less' : 'expand_more' }}
             </span>
           }
         </div>
+
+        <!-- Sub Menu -->
         @if (item.expanded && !layoutService.sidebarCollapsed()) {
           <div class="submenu">
             @for (child of item.children; track child.title) {
-              <div class="submenu-item">
+              <a
+                class="submenu-item"
+                [routerLink]="child.route"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+              >
                 <span class="material-icons">
                   {{ child.icon }}
                 </span>
-                {{ child.title }}
-              </div>
+
+                <span>{{ child.title }}</span>
+              </a>
             }
           </div>
         }

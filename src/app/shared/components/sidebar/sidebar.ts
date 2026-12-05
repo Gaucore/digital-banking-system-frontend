@@ -5,10 +5,11 @@ import { SidebarMenu } from '../../../core/models/sidebar-menu';
 import { TokenStorageService } from '../../../core/storage/token-storage.service';
 import { EMPLOYEE_MENU } from '../../../core/employee-menu';
 import { CUSTOMER_MENU } from '../../../core/customer-menu';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })

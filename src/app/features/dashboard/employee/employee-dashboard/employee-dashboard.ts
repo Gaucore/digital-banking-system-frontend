@@ -10,6 +10,8 @@ import { ColDef } from 'ag-grid-community';
 import { DataTable } from '../../../../shared/components/data-table/data-table';
 import { Loading } from '../../../../shared/components/loading/loading';
 import { EmptyState } from '../../../../shared/components/empty-state/empty-state';
+import { FormField } from '../../../../shared/components/form/form-field/form-field';
+import { FormSelect } from '../../../../shared/components/form/form-select/form-select';
 
 @Component({
   selector: 'app-employee-dashboard',
@@ -23,6 +25,8 @@ import { EmptyState } from '../../../../shared/components/empty-state/empty-stat
     DataTable,
     Loading,
     EmptyState,
+    FormField,
+    FormSelect,
   ],
   templateUrl: './employee-dashboard.html',
   styleUrl: './employee-dashboard.scss',
@@ -88,6 +92,12 @@ export class EmployeeDashboard {
   viewCustomer(event: any) {
     console.log(event.data);
   }
+
+  genderOptions = [
+    { label: 'Male', value: 'MALE' },
+    { label: 'Female', value: 'FEMALE' },
+    { label: 'Other', value: 'OTHER' },
+  ];
 
   loading = false;
 

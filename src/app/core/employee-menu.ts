@@ -13,14 +13,14 @@ export const EMPLOYEE_MENU: SidebarMenu[] = [
     expanded: false,
     children: [
       {
-        title: 'Add Customer',
-        icon: 'person_add',
-        route: '/customer/add',
-      },
-      {
         title: 'Customer List',
         icon: 'list',
-        route: '/customer/list',
+        route: '/employee/customers',
+      },
+      {
+        title: 'Add Customer',
+        icon: 'person_add',
+        route: '/employee/customers/add',
       },
     ],
   },
@@ -33,22 +33,22 @@ export const EMPLOYEE_MENU: SidebarMenu[] = [
       {
         title: 'Open Account',
         icon: 'add_circle',
-        route: '/account/open',
+        route: '/employee/accounts/open',
       },
       {
         title: 'Deposit',
         icon: 'payments',
-        route: '/account/deposit',
+        route: '/employee/accounts/deposit',
       },
       {
         title: 'Withdraw',
         icon: 'money_off',
-        route: '/account/withdraw',
+        route: '/employee/accounts/withdraw',
       },
       {
         title: 'Transfer',
         icon: 'swap_horiz',
-        route: '/account/transfer',
+        route: '/employee/accounts/transfer',
       },
     ],
   },
@@ -56,7 +56,7 @@ export const EMPLOYEE_MENU: SidebarMenu[] = [
   {
     title: 'Loans',
     icon: 'request_quote',
-    route: '/loan',
+    route: '/employee/loans',
   },
 
   {

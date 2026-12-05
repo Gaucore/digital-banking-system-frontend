@@ -1,0 +1,61 @@
+<app-page-card>
+  <div class="card-header d-flex align-items-center gap-2 mb-4">
+    <span class="material-icons text-primary">person_add</span>
+    <h5 class="mb-0">Customer Information</h5>
+  </div>
+
+  <form [formGroup]="customerForm" (ngSubmit)="createCustomer()">
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <app-form-field label="First Name" prefixIcon="person" formControlName="firstName">
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-field label="Last Name" prefixIcon="person" formControlName="lastName">
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-field label="Email" type="email" prefixIcon="mail" formControlName="email">
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-field label="Phone Number" type="tel" prefixIcon="call" formControlName="phone">
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-field
+          label="Date of Birth"
+          type="date"
+          prefixIcon="calendar_month"
+          formControlName="dateOfBirth"
+        >
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-select
+          label="Gender"
+          prefixIcon="wc"
+          [options]="genderOptions"
+          formControlName="gender"
+        >
+        </app-form-select>
+      </div>
+
+      <div class="col-12">
+        <app-form-field label="Address" prefixIcon="home" formControlName="address">
+        </app-form-field>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-3 mt-4 pt-3 border-top">
+      <button type="button" class="btn btn-outline-secondary px-4" (click)="reset()">Reset</button>
+
+      <button type="submit" class="btn btn-primary px-4">Create Customer</button>
+    </div>
+  </form>
+</app-page-card>

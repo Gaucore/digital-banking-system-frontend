@@ -1,18 +1,12 @@
-$sidebar-width: 260px;
-$sidebar-collapse-width: 75px;
-$primary: #1565c0;
-$sidebar-bg: #ffffff;
-$page-bg: #f5f6fa;
-$border: #e8e8e8;
 @use '../../../assets/scss/variables' as vars;
 
 .sidebar {
   width: vars.$sidebar-width;
   height: 100vh;
-  background: #ffffff;
+  background: #fff;
   border-right: 1px solid #e5e7eb;
-  overflow: auto;
   transition: 0.3s;
+  overflow-y: auto;
 }
 
 .sidebar.collapsed {
@@ -24,46 +18,135 @@ $border: #e8e8e8;
 }
 
 .logo {
-  padding: 20px;
-  font-size: 22px;
-  font-weight: bold;
-  color: #0f4c81;
-  border-bottom: 1px solid #eee;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1565c0;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .menu {
-  padding: 10px;
+  padding: 12px;
 }
 
+.menu-item {
+  margin-bottom: 8px;
+}
+
+/* =========================
+   Main Menu
+========================= */
+
 .menu-header {
+  height: 46px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px;
+
+  padding: 0 14px;
+
+  border-radius: 10px;
+
   cursor: pointer;
-  border-radius: 8px;
+
+  text-decoration: none;
+  color: #374151;
+
+  transition: all 0.25s ease;
 }
 
 .menu-header:hover {
   background: #eef4ff;
 }
 
-.menu-header div {
-  display: flex;
-  gap: 12px;
-  align-items: center;
+.menu-header.active {
+  background: #1565c0;
+  color: white;
 }
 
+.menu-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-title .material-icons {
+  font-size: 22px;
+}
+
+.arrow {
+  font-size: 22px;
+}
+
+/* =========================
+   Sub Menu
+========================= */
+
 .submenu {
-  margin-left: 38px;
+  margin-top: 6px;
+  margin-left: 34px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
 }
 
 .submenu-item {
-  padding: 10px;
-  cursor: pointer;
-  border-radius: 6px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0 12px;
+
+  border-radius: 8px;
+
+  text-decoration: none;
+
+  color: #4b5563;
+
+  transition: all 0.25s ease;
 }
 
 .submenu-item:hover {
-  background: #f5f7fa;
+  background: #eef4ff;
+  color: #1565c0;
+}
+
+.submenu-item.active {
+  background: #1565c0;
+  color: white;
+}
+
+.submenu-item .material-icons {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   Scrollbar
+========================= */
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
 }
