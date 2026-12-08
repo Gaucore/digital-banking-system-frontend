@@ -18,3 +18,14 @@ export interface ICustomerResponse {
   status: string;
   createdAt: string;
 }
+
+export interface IAccountResponse {
+  id: number
+  accountNumber: string
+  customerCode: string
+  customerName: string
+  accountType: string
+  balance: number
+  status: string
+  createdAt: string
+}

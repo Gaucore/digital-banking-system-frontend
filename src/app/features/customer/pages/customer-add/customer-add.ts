@@ -8,6 +8,7 @@ import { CommonService } from '../../../../core/globals/common.service';
 import { Cust_url } from '../../../../core/globals/global-api';
 import { ICustomerResponse } from '../../../../core/models/response';
 import { ToastrService } from 'ngx-toastr';
+import { GlobalMessageService } from '../../../../core/globals/global-message.service';
 
 @Component({
   selector: 'app-customer-add',
@@ -23,6 +24,7 @@ export class CustomerAdd implements OnInit {
     private formbuilder: FormBuilder,
     private commonService: CommonService,
     private toastr: ToastrService,
+    private message: GlobalMessageService,
   ) {}
 
   ngOnInit(): void {
@@ -40,18 +42,24 @@ export class CustomerAdd implements OnInit {
   createCustomer() {
     if (this.customerForm.invalid) {
       this.customerForm.markAllAsTouched();
+
+      this.message.warning('Please fill all required fields');
+
       return;
     }
 
-    let jsonin = {
-      ...this.customerForm.value,
-    };
+    this.commonService
+      .post<ICustomerResponse>(Cust_url.addCustomer, this.customerForm.value)
+      .subscribe({
+        next: (res) => {
+          this.message.success('Customer created successfully');
+          this.customerForm.reset();
+        },
 
-    this.commonService.post<ICustomerResponse>(Cust_url.addCustomer, jsonin).subscribe((res) => {
-      this.toastr.success('added successfully');
-    });
-
-    console.log(this.customerForm.value);
+        error: (err) => {
+          this.message.error('Unable to create customer');
+        },
+      });
   }
 
   reset() {

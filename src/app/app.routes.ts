@@ -65,6 +65,26 @@ export const routes: Routes = [
           import('./features/customer/pages/customer-add/customer-add').then((m) => m.CustomerAdd),
       },
       {
+        path: 'accounts/open',
+        loadComponent: () =>
+          import('./features/account/pages/open-account/open-account').then((m) => m.OpenAccount),
+      },
+      {
+        path: 'accounts/deposit',
+        loadComponent: () =>
+          import('./features/transaction/pages/deposit/deposit').then((m) => m.Deposit),
+      },
+      {
+        path: 'accounts/withdraw',
+        loadComponent: () =>
+          import('./features/transaction/pages/withdraw/withdraw').then((m) => m.Withdraw),
+      },
+      {
+        path: 'accounts/transfer',
+        loadComponent: () =>
+          import('./features/transaction/pages/transfer/transfer').then((m) => m.Transfer),
+      },
+      {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

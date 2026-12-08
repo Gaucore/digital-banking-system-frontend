@@ -1,0 +1,47 @@
+<app-page-header title="Cash Withdrawal" subtitle="Withdraw money from customer account">
+</app-page-header>
+
+<app-page-card>
+  <form [formGroup]="withdrawForm" (ngSubmit)="submit()">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <app-form-select
+          label="Account Number"
+          formControlName="accountNumber"
+          [options]="accountOptions()"
+        >
+        </app-form-select>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-field label="Withdrawal Amount" type="number" formControlName="amount">
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-12">
+        <label class="form-label"> Remarks </label>
+
+        <textarea
+          class="form-control remarks-box"
+          rows="4"
+          maxlength="200"
+          placeholder="Enter withdrawal remarks"
+          formControlName="remarks"
+        >
+        </textarea>
+      </div>
+
+      <div class="col-12">
+        <hr />
+      </div>
+
+      <div class="col-12">
+        <div class="action-buttons">
+          <button type="button" class="btn-cancel" (click)="withdrawForm.reset()">Cancel</button>
+
+          <button type="submit" class="btn-save">Withdraw</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</app-page-card>

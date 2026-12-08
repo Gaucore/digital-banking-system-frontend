@@ -1,0 +1,55 @@
+<app-page-header title="Fund Transfer" subtitle="Transfer money between bank accounts">
+</app-page-header>
+
+<app-page-card>
+  <form [formGroup]="transferForm" (ngSubmit)="submit()">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <app-form-select
+          label="From Account"
+          formControlName="fromAccountNumber"
+          [options]="accountOptions()"
+        >
+        </app-form-select>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-select
+          label="To Account"
+          formControlName="toAccountNumber"
+          [options]="accountOptions()"
+        >
+        </app-form-select>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-field label="Transfer Amount" type="number" formControlName="amount">
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-6">
+        <label class="form-label"> Remarks </label>
+
+        <textarea
+          class="form-control remarks-box"
+          rows="4"
+          maxlength="200"
+          placeholder="Enter remarks"
+          formControlName="remarks"
+        ></textarea>
+      </div>
+
+      <div class="col-12">
+        <hr />
+      </div>
+
+      <div class="col-12">
+        <div class="action-buttons">
+          <button type="button" class="btn-cancel" (click)="transferForm.reset()">Cancel</button>
+
+          <button type="submit" class="btn-save">Transfer</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</app-page-card>

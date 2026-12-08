@@ -1,17 +1,28 @@
-import { environment } from "../../environments/environment";
+import { environment } from '../../environments/environment';
 
 const API_URL = environment.apiUrl;
 
 const Auth_url = `${API_URL}/auth`;
-const Customer_url =`${API_URL}/customers`;
+const Customer_url = `${API_URL}/customers`;
+const Account_url = `${API_URL}/accounts`;
+const Transaction_url = `${API_URL}/transactions`;
 
+export const Login_url = {
+  login: `${Auth_url}/login`,
+};
 
-export const Login_url ={
-    login:`${Auth_url}/login`
-}
+export const Cust_url = {
+  addCustomer: `${Customer_url}`,
+  ListCustomer: `${Customer_url}`,
+};
 
-export const Cust_url= {
-    addCustomer:`${Customer_url}`,
-    ListCustomer:`${Customer_url}`,
-}
+export const Account_url_api = {
+  openAccount: `${Account_url}`,
+  listAccount: `${Account_url}`,
+};
 
+export const Transaction_url_api = {
+  deposit: `${Transaction_url}/deposit`,
+  withdraw: `${Transaction_url}/deposit`,
+  transfer: `${API_URL}/transactions/transfer`,
+};

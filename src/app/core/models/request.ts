@@ -13,3 +13,20 @@ export interface CustomerRequest {
   address: string;
 }
 
+export interface CreateAccountRequest {
+  customerCode: string;
+  accountType: string;
+}
+
+export interface DepositRequest {
+  accountNumber: string;
+  amount: number;
+  remarks: string;
+}
+
+export interface TransferRequest {
+  fromAccountNumber: string;
+  toAccountNumber: string;
+  amount: number;
+  remarks: string;
+}

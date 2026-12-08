@@ -1,0 +1,54 @@
+<app-page-header title="Cash Deposit" subtitle="Deposit money into customer account">
+</app-page-header>
+
+<app-page-card>
+  <form [formGroup]="depositForm" (ngSubmit)="submit()">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <app-form-select
+          label="Account Number"
+          formControlName="accountNumber"
+          [options]="accountOptions()"
+        >
+        </app-form-select>
+      </div>
+
+      <div class="col-lg-6">
+        <app-form-field
+          label="Deposit Amount"
+          type="number"
+          placeholder="Enter amount"
+          formControlName="amount"
+        >
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-12">
+        <label class="form-label"> Remarks </label>
+
+        <textarea
+          class="form-control remarks-box"
+          rows="4"
+          maxlength="200"
+          placeholder="Enter remarks..."
+          formControlName="remarks"
+        >
+        </textarea>
+
+        <small class="text-muted"> Maximum 200 characters </small>
+      </div>
+
+      <div class="col-12">
+        <hr />
+      </div>
+
+      <div class="col-12">
+        <div class="action-buttons">
+          <button type="button" class="btn-cancel" (click)="depositForm.reset()">Cancel</button>
+
+          <button type="submit" class="btn-save">Deposit</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</app-page-card>

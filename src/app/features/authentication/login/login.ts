@@ -8,6 +8,7 @@ import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerComponent, NgxSpinnerService } from 'ngx-spinner';
 import { Login_url } from '../../../core/globals/global-api';
 import { LoginResponse } from '../../../core/models/response';
+import { GlobalMessageService } from '../../../core/globals/global-message.service';
 
 @Component({
   selector: 'app-login',
@@ -26,6 +27,7 @@ export class Login {
     private router: Router,
     private toastr: ToastrService,
     private spinner: NgxSpinnerService,
+     private message: GlobalMessageService,
   ) {
     this.loginForm = this.formbuilder.group({
       username: ['', Validators.required],
@@ -52,7 +54,7 @@ export class Login {
         this.spinner.hide();
         this.tokenStorage.saveToken(response.token);
         this.tokenStorage.saveRole(response.role);
-        this.toastr.success('Login Successful');
+          this.message.success('Login Successful');
 
         switch (response.role) {
           case 'ADMIN':

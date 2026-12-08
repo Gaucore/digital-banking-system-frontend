@@ -52,3 +52,59 @@ body {
   background: colors.$page-bg;
   color: colors.$text-primary;
 }
+
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.btn-delete,
+.btn-primary-custom {
+  width: 150px;
+  height: 42px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-delete {
+  background: #dc2626;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background: #b91c1c;
+}
+
+.btn-primary-custom {
+  background: #1565c0;
+  color: #fff;
+}
+
+.btn-primary-custom:hover {
+  background: #0d47a1;
+}
+
+@media (max-width: 991px) {
+  .button-group {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-delete,
+  .btn-primary-custom {
+    width: 100%;
+  }
+}

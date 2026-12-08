@@ -1,11 +1,21 @@
 <ag-grid-angular
   class="ag-theme-quartz"
-  style="width:100%;height:500px"
-  [rowData]="rowData()"
-  [columnDefs]="columnDefs()"
-  [pagination]="true"
-  [paginationPageSize]="10"
+  style="width: 100%; height: 500px"
+  [rowData]="rowData"
+  [columnDefs]="columnDefs"
+  [defaultColDef]="defaultColDef"
+  [gridOptions]="gridOptions"
+  [rowSelection]="rowSelection"
+  [pagination]="pagination"
+  [paginationPageSize]="paginationPageSize"
+  [paginationPageSizeSelector]="paginationPageSizeSelector"
+  [domLayout]="domLayout"
+  [loading]="loading"
+  [overlayLoadingTemplate]="overlayLoadingTemplate"
+  [overlayNoRowsTemplate]="overlayNoRowsTemplate"
   [animateRows]="true"
   (gridReady)="onGridReady($event)"
-  (rowClicked)="onRowClicked($event)">
+  (selectionChanged)="onSelectionChanged($event)"
+  (rowClicked)="onRowClicked($event)"
+>
 </ag-grid-angular>
