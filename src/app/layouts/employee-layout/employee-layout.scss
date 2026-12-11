@@ -1,20 +1,245 @@
-.app-layout {
-  display: flex;
+// .app-layout {
+//   display: flex;
+//   height: 100vh;
+//   overflow: hidden;
+//   position: relative;
+
+//   padding: 18px;
+
+//   background:
+//     radial-gradient(circle at top right, #ddd7ff 0%, transparent 28%),
+//     radial-gradient(circle at bottom left, #dff4ff 0%, transparent 32%),
+//     linear-gradient(180deg, #f8f9ff 0%, #edf2ff 100%);
+// }
+
+// /* Decorative Blur */
+// .app-layout::before {
+//   content: '';
+
+//   position: fixed;
+
+//   width: 420px;
+//   height: 420px;
+
+//   top: -180px;
+//   right: -120px;
+
+//   background: rgba(110, 89, 255, 0.18);
+
+//   filter: blur(120px);
+
+//   border-radius: 50%;
+
+//   pointer-events: none;
+
+//   z-index: 0;
+// }
+
+// .app-layout::after {
+//   content: '';
+
+//   position: fixed;
+
+//   width: 350px;
+//   height: 350px;
+
+//   left: -120px;
+//   bottom: -120px;
+
+//   background: rgba(41, 196, 255, 0.15);
+
+//   filter: blur(120px);
+
+//   border-radius: 50%;
+
+//   pointer-events: none;
+
+//   z-index: 0;
+// }
+
+// app-sidebar {
+//   position: relative;
+//   z-index: 10;
+// }
+
+// .main-wrapper {
+//   flex: 1;
+
+//   margin-left: 18px;
+
+//   display: flex;
+
+//   flex-direction: column;
+
+//   overflow: hidden;
+
+//   border-radius: 30px;
+
+//   background: rgba(255, 255, 255, 0.6);
+
+//   backdrop-filter: blur(20px);
+
+//   -webkit-backdrop-filter: blur(20px);
+
+//   border: 1px solid rgba(255, 255, 255, 0.7);
+
+//   box-shadow: 0 20px 60px rgba(74, 78, 140, 0.1);
+
+//   position: relative;
+
+//   z-index: 5;
+// }
+
+// .content {
+//   flex: 1;
+
+//   overflow-y: auto;
+
+//   padding: 28px;
+
+//   background: transparent;
+// }
+
+// /* Scroll */
+
+// .content::-webkit-scrollbar {
+//   width: 8px;
+// }
+
+// .content::-webkit-scrollbar-thumb {
+//   border-radius: 30px;
+
+//   background: #c7cef8;
+// }
+
+// .content::-webkit-scrollbar-thumb:hover {
+//   background: #9ba8ff;
+// }
+
+// /* Footer */
+
+// app-footer {
+//   border-top: 1px solid rgba(233, 238, 255, 0.8);
+
+//   background: rgba(255, 255, 255, 0.55);
+
+//   backdrop-filter: blur(20px);
+
+//   height: 55px;
+
+//   display: flex;
+
+//   align-items: center;
+
+//   justify-content: center;
+
+//   color: #7b86a7;
+
+//   font-size: 13px;
+// }
+
+// /* Mobile */
+
+// @media (max-width: 1200px) {
+//   .main-wrapper {
+//     margin-left: 14px;
+//   }
+// }
+
+// @media (max-width: 991px) {
+//   .app-layout {
+//     padding: 12px;
+//   }
+
+//   .main-wrapper {
+//     margin-left: 10px;
+
+//     border-radius: 22px;
+//   }
+
+//   .content {
+//     padding: 18px;
+//   }
+// }
+
+// @media (max-width: 768px) {
+//   .app-layout {
+//     padding: 0;
+//   }
+
+//   .main-wrapper {
+//     margin-left: 0;
+
+//     border-radius: 0;
+//   }
+
+//   .content {
+//     padding: 16px;
+//   }
+// }
+
+
+:host {
+  display: block;
   height: 100vh;
-  overflow: hidden;
 }
+
+.app-layout {
+  display: grid;
+
+  grid-template-columns: 270px 1fr;
+
+  height: 100vh;
+
+  overflow: hidden;
+
+  background: #f5f7ff;
+}
+
+/* LEFT */
+
+app-sidebar {
+  width: 270px;
+
+  height: 100vh;
+
+  overflow: hidden;
+
+  border-right: 1px solid #edf2ff;
+}
+
+/* RIGHT */
 
 .main-wrapper {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  display: grid;
+
+  grid-template-rows: 78px 1fr 55px;
+
+  height: 100vh;
+
   overflow: hidden;
-  background: #f5f7fa;
+
+  background:
+    radial-gradient(circle at top right, #ece6ff 0%, transparent 18%),
+    radial-gradient(circle at bottom left, #e7f9ff 0%, transparent 20%), #f8f9ff;
 }
 
+/* NAVBAR */
+
+app-navbar {
+  width: 100%;
+}
+
+/* CONTENT */
+
 .content {
-  flex: 1;
   overflow: auto;
+
   padding: 24px;
-  background: #f5f6fa;
+}
+
+/* FOOTER */
+
+app-footer {
+  width: 100%;
 }

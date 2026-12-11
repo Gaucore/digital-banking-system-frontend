@@ -1,9 +1,44 @@
-@use '../../../assets/scss/colors' as colors;
-@use '../../../assets/scss/mixins' as mixins;
-@use '../../../assets/scss/spacing' as spacing;
+@use '../../../../assets/scss/colors' as colors;
+@use '../../../../assets/scss/spacing' as spacing;
 
 .page-card {
-  @include mixins.card;
-  padding: spacing.$space-6;
-  background: colors.$white;
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(225, 230, 255, 0.9);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow:
+    0 8px 25px rgba(45, 70, 185, 0.06),
+    0 25px 60px rgba(80, 60, 255, 0.05);
+  overflow: hidden;
+  // transition: 0.35s ease;
+}
+
+.page-card:hover {
+  // transform: translateY(-2px);
+  box-shadow:
+    0 15px 35px rgba(45, 70, 185, 0.1),
+    0 35px 80px rgba(80, 60, 255, 0.08);
+}
+
+.page-card::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: rgba(104, 92, 255, 0.05);
+}
+
+.page-card::after {
+  content: '';
+  position: absolute;
+  bottom: -90px;
+  left: -90px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(0, 210, 255, 0.04);
 }

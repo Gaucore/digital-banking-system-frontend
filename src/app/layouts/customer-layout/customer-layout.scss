@@ -1,20 +1,64 @@
-.app-layout {
-  display: flex;
+:host {
+  display: block;
   height: 100vh;
-  overflow: hidden;
 }
+
+.app-layout {
+  display: grid;
+
+  grid-template-columns: 270px 1fr;
+
+  height: 100vh;
+
+  overflow: hidden;
+
+  background: #f5f7ff;
+}
+
+/* LEFT */
+
+app-sidebar {
+  width: 270px;
+
+  height: 100vh;
+
+  overflow: hidden;
+
+  border-right: 1px solid #edf2ff;
+}
+
+/* RIGHT */
 
 .main-wrapper {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+  display: grid;
+
+  grid-template-rows: 78px 1fr 55px;
+
+  height: 100vh;
+
   overflow: hidden;
-  background: #f5f7fa;
+
+  background:
+    radial-gradient(circle at top right, #ece6ff 0%, transparent 18%),
+    radial-gradient(circle at bottom left, #e7f9ff 0%, transparent 20%), #f8f9ff;
 }
 
+/* NAVBAR */
+
+app-navbar {
+  width: 100%;
+}
+
+/* CONTENT */
+
 .content {
-  flex: 1;
   overflow: auto;
+
   padding: 24px;
-  background: #f5f6fa;
+}
+
+/* FOOTER */
+
+app-footer {
+  width: 100%;
 }

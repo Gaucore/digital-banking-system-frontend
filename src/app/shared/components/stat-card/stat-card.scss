@@ -1,7 +1,7 @@
-@use '../../../assets/scss/colors' as c;
-@use '../../../assets/scss/spacing' as s;
-@use '../../../assets/scss/variables' as v;
-@use '../../../assets/scss/mixins' as m;
+@use '../../../../assets/scss/colors' as c;
+@use '../../../../assets/scss/spacing' as s;
+@use '../../../../assets/scss/variables' as v;
+@use '../../../../assets/scss/mixins' as m;
 
 .stat-card {
   @include m.card;

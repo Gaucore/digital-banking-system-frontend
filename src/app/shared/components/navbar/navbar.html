@@ -1,4 +1,4 @@
-<header class="navbar">
+<!-- <header class="navbar">
   <div class="left">
     <button class="menu-btn" (click)="layoutService.toggleSidebar()">☰</button>
     <span class="title">Digital Banking System</span>
@@ -13,10 +13,62 @@
 
     <span>Gautam</span>
 
-    <!-- Add Logout Button Here -->
     <button class="logout-btn" (click)="logout()">
       <span class="material-icons">logout</span>
       Logout
     </button>
+  </div>
+</header> -->
+
+<header class="navbar">
+  <div class="nav-left">
+    <button class="menu-btn" (click)="layoutService.toggleSidebar()">
+      <span class="material-icons"> menu </span>
+    </button>
+
+    <div class="page-title">
+      <h2>Digital Banking</h2>
+      <span>Welcome Back</span>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <div class="search-box">
+      <span class="material-icons"> search </span>
+
+      <input type="text" placeholder="Search..." />
+    </div>
+
+    <div class="icon-btn">
+      <span class="material-icons"> notifications </span>
+      <span class="badge">3</span>
+    </div>
+
+    <div class="profile" (click)="toggleProfileMenu()">
+      <img [src]="imageUrl" alt="User" />
+
+      <div class="profile-info">
+        <h5>Gautam</h5>
+        <span>Employee</span>
+      </div>
+
+      <span class="material-icons">
+        {{ profileMenuOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
+      </span>
+
+      @if (profileMenuOpen) {
+        <div class="profile-dropdown" (click)="$event.stopPropagation()">
+          <button class="dropdown-item">
+            <span class="material-icons">person</span>
+            My Profile
+          </button>
+
+          <button class="dropdown-item" (click)="logout()">
+            <span class="material-icons">logout</span>
+            Logout
+          </button>
+        </div>
+      }
+    </div>
   </div>
 </header>

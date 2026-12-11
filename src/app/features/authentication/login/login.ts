@@ -19,6 +19,7 @@ import { GlobalMessageService } from '../../../core/globals/global-message.servi
 export class Login {
   hidePassword = true;
   loginForm!: FormGroup;
+  selectedRole: 'CUSTOMER' | 'EMPLOYEE' | 'ADMIN' = 'CUSTOMER';
 
   constructor(
     private formbuilder: FormBuilder,
@@ -27,13 +28,17 @@ export class Login {
     private router: Router,
     private toastr: ToastrService,
     private spinner: NgxSpinnerService,
-     private message: GlobalMessageService,
+    private message: GlobalMessageService,
   ) {
     this.loginForm = this.formbuilder.group({
       username: ['', Validators.required],
       password: ['', Validators.required],
       rememberMe: [false],
     });
+  }
+
+  selectRole(role: 'CUSTOMER' | 'EMPLOYEE' | 'ADMIN') {
+    this.selectedRole = role;
   }
 
   login(): void {
@@ -54,7 +59,7 @@ export class Login {
         this.spinner.hide();
         this.tokenStorage.saveToken(response.token);
         this.tokenStorage.saveRole(response.role);
-          this.message.success('Login Successful');
+        this.message.success('Login Successful');
 
         switch (response.role) {
           case 'ADMIN':

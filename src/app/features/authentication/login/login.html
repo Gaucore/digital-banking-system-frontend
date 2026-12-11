@@ -1,41 +1,119 @@
-<div class="login-container">
-  <div class="login-card">
-    <div class="login-header">
-      <div class="logo">🏦</div>
-      <h2>Digital Banking System</h2>
-      <p>Welcome Back</p>
-      <span>Please login to continue</span>
-    </div>
-    <form [formGroup]="loginForm" (ngSubmit)="login()">
-      <div class="form-group">
-        <label>Username</label>
-        <input type="text" formControlName="username" placeholder="Enter Username" />
+<div class="login-page">
+  <!-- Floating Background -->
+  <div class="bg-shape bg-1"></div>
+  <div class="bg-shape bg-2"></div>
+  <div class="bg-shape bg-3"></div>
+
+  <!-- LEFT PANEL -->
+  <section class="left-panel">
+    <div class="left-overlay"></div>
+
+    <div class="branding">
+      <div class="logo-box">
+        <span class="material-icons bank-icon"> account_balance </span>
       </div>
-      <div class="form-group">
-        <label>Password</label>
-        <div class="password-box">
+
+      <h1>Digital Banking</h1>
+
+      <p>Secure • Simple • Smart</p>
+
+      <div class="illustration">
+        <img src="assets/images/bank-illustration.png" alt="Bank Illustration" />
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <section class="right-panel">
+    <div class="login-card">
+      <!-- Decoration -->
+      <div class="card-circle circle-1"></div>
+      <div class="card-circle circle-2"></div>
+
+      <div class="login-header">
+        <h2>Welcome Back 👋</h2>
+        <p>Please login to continue</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="role-tabs">
+        <div
+          class="tab-indicator"
+          [ngClass]="{
+            customer: selectedRole === 'CUSTOMER',
+            employee: selectedRole === 'EMPLOYEE',
+            admin: selectedRole === 'ADMIN',
+          }"
+        ></div>
+
+        <button
+          type="button"
+          [class.active]="selectedRole === 'CUSTOMER'"
+          (click)="selectRole('CUSTOMER')"
+        >
+          Customer
+        </button>
+
+        <button
+          type="button"
+          [class.active]="selectedRole === 'EMPLOYEE'"
+          (click)="selectRole('EMPLOYEE')"
+        >
+          Employee
+        </button>
+
+        <button
+          type="button"
+          [class.active]="selectedRole === 'ADMIN'"
+          (click)="selectRole('ADMIN')"
+        >
+          Admin
+        </button>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <!-- Username -->
+
+        <div class="input-group">
+          <span class="material-icons"> person </span>
+
+          <input type="text" placeholder="Username" formControlName="username" />
+        </div>
+
+        <!-- Password -->
+
+        <div class="input-group">
+          <span class="material-icons"> lock </span>
+
           <input
             [type]="hidePassword ? 'password' : 'text'"
+            placeholder="Password"
             formControlName="password"
-            placeholder="Enter Password"
           />
-          <button type="button" class="eye-btn" (click)="hidePassword = !hidePassword">
-            {{ hidePassword ? '👁' : '🙈' }}
+
+          <button class="eye-btn" type="button" (click)="hidePassword = !hidePassword">
+            <span class="material-icons">
+              {{ hidePassword ? 'visibility' : 'visibility_off' }}
+            </span>
           </button>
         </div>
+
+        <button class="login-btn" type="submit">
+          <span class="material-icons"> arrow_forward </span>
+
+          Login
+        </button>
+      </form>
+
+      <div class="divider">
+        <span>OR</span>
       </div>
-      <div class="remember-row">
-        <label class="remember">
-          <input type="checkbox" formControlName="rememberMe" />
-          Remember Me
-        </label>
-        <a href="#">Forgot Password?</a>
+
+      <div class="secure">
+        <span class="material-icons"> lock </span>
+
+        Secure Banking Portal
       </div>
-      <button class="login-btn" type="submit">LOGIN</button>
-    </form>
-    <div class="footer">
-      <p>🔒 Secure Banking Portal</p>
-      <small> Version 1.0 © Gautam Jagdish Gaud </small>
     </div>
-  </div>
+  </section>
 </div>

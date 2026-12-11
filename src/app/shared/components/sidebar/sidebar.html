@@ -1,9 +1,12 @@
 <div class="sidebar" [class.collapsed]="layoutService.sidebarCollapsed()">
   <div class="logo">
     @if (!layoutService.sidebarCollapsed()) {
-      <span>🏦 Digital Banking</span>
+      <span>
+        <span class="material-icons">account_balance</span>
+        Digital Banking
+      </span>
     } @else {
-      <span>🏦</span>
+      <span class="material-icons">account_balance</span>
     }
   </div>
 

@@ -30,3 +30,39 @@ mat-form-field {
 ::ng-deep .mat-mdc-floating-label {
   font-size: 14px;
 }
+
+.button-group {
+  display: flex;
+  align-items: center;
+  // justify-content: flex-end;
+  gap: 12px;
+  height: 100%;
+}
+
+.button-group .btn {
+  min-width: 140px;
+  height: 42px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-primary-custom {
+  background: #1565c0;
+  border: 1px solid #1565c0;
+  color: #fff;
+  transition: 0.25s;
+}
+
+.btn-primary-custom:hover {
+  background: #0d47a1;
+  border-color: #0d47a1;
+}
+
+.btn-outline-secondary {
+  border: 1px solid #d1d5db;
+  background: #fff;
+}
+
+.btn-outline-secondary:hover {
+  background: #f3f4f6;
+}
