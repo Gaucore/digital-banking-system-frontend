@@ -1,0 +1,46 @@
+<app-page-card>
+  <app-page-header title="Enable Internet Banking" subtitle="Create Customer Login Credentials">
+  </app-page-header>
+  <form [formGroup]="bankingForm" (ngSubmit)="submit()">
+    <div class="row">
+      <div class="col-lg-6 mb-3">
+        <app-form-select
+          label="Customer"
+          formControlName="customerCode"
+          [options]="customerOptions()"
+        >
+        </app-form-select>
+      </div>
+
+      <div class="col-lg-6 mb-3">
+        <app-form-field label="Username" prefixIcon="person" formControlName="username">
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-6 mb-3">
+        <app-form-field
+          label="Password"
+          type="password"
+          prefixIcon="lock"
+          formControlName="password"
+        >
+        </app-form-field>
+      </div>
+
+      <div class="col-lg-6 mb-3">
+        <app-form-field
+          label="Confirm Password"
+          type="password"
+          prefixIcon="lock_reset"
+          formControlName="confirmPassword"
+        >
+        </app-form-field>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-outline-secondary" (click)="reset()">Reset</button>
+      <button type="submit" class="btn btn-primary">Enable Banking</button>
+    </div>
+  </form>
+</app-page-card>

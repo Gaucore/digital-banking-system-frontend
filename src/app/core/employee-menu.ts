@@ -22,6 +22,11 @@ export const EMPLOYEE_MENU: SidebarMenu[] = [
         icon: 'person_add',
         route: '/employee/customers/add',
       },
+      {
+        title: 'Internet Banking',
+        icon: 'person_add',
+        route: '/employee/internetbaking',
+      },
     ],
   },
 

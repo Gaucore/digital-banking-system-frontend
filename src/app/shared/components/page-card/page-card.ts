@@ -5,6 +5,7 @@ import { Component } from '@angular/core';
   imports: [],
   templateUrl: './page-card.html',
   styleUrl: './page-card.scss',
+  standalone:true
 })
 export class PageCard {
 

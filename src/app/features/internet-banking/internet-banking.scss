@@ -1,0 +1,15 @@
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn {
+  min-width: 170px;
+  height: 44px;
+  font-weight: 600;
+}
+

@@ -6,14 +6,19 @@ const Auth_url = `${API_URL}/auth`;
 const Customer_url = `${API_URL}/customers`;
 const Account_url = `${API_URL}/accounts`;
 const Transaction_url = `${API_URL}/transactions`;
+const Employee_url = `${API_URL}/employees`;
 
 export const Login_url = {
   login: `${Auth_url}/login`,
+};
+export const Employees_url = {
+  profile: `${Employee_url}/profile`,
 };
 
 export const Cust_url = {
   addCustomer: `${Customer_url}`,
   ListCustomer: `${Customer_url}`,
+  enableInternetBanking: `${Customer_url}/enable-internet-banking`,
 };
 
 export const Account_url_api = {

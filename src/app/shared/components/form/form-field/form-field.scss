@@ -46,3 +46,31 @@ mat-form-field,
 ::ng-deep .mat-mdc-form-field.mat-mdc-form-field-should-float .mat-mdc-floating-label {
   transform: translateY(-26px) scale(0.75) !important;
 }
+
+/* Password eye button */
+::ng-deep .password-toggle {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin-right: 4px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Eye icon size */
+::ng-deep .password-toggle .mat-icon {
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+}
+
+/* Fix suffix alignment */
+::ng-deep .mat-mdc-form-field-icon-suffix {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-right: 6px !important;
+}

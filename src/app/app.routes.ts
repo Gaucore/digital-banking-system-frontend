@@ -85,6 +85,16 @@ export const routes: Routes = [
           import('./features/transaction/pages/transfer/transfer').then((m) => m.Transfer),
       },
       {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/employee-profile/employee-profile').then((m) => m.EmployeeProfile),
+      },
+      {
+        path: 'internetbaking',
+        loadComponent: () =>
+          import('./features/internet-banking/internet-banking').then((m) => m.InternetBanking),
+      },
+      {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

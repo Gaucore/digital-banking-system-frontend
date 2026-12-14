@@ -30,3 +30,9 @@ export interface TransferRequest {
   amount: number;
   remarks: string;
 }
+
+export interface EnableInternetBankingRequest {
+  customerCode: string;
+  username: string;
+  password: string;
+}

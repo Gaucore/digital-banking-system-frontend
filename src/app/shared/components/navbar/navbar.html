@@ -58,7 +58,7 @@
 
       @if (profileMenuOpen) {
         <div class="profile-dropdown" (click)="$event.stopPropagation()">
-          <button class="dropdown-item">
+          <button class="dropdown-item" (click)="gotoProfile()">
             <span class="material-icons">person</span>
             My Profile
           </button>

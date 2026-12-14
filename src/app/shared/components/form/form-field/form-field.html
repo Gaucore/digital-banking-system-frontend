@@ -34,14 +34,21 @@
     (blur)="onBlur()"
   />
 
-  @if (suffixIcon()) {
+  @if (suffixIcon() && type() !== 'password') {
     <mat-icon matSuffix>
       {{ suffixIcon() }}
     </mat-icon>
   }
 
   @if (type() === 'password' && showPasswordToggle()) {
-    <button mat-icon-button matSuffix type="button" (click)="togglePassword()">
+    <button
+      mat-icon-button
+      matSuffix
+      type="button"
+      class="password-toggle"
+      tabindex="-1"
+      (click)="togglePassword()"
+    >
       <mat-icon>
         {{ hidePassword ? 'visibility' : 'visibility_off' }}
       </mat-icon>

@@ -36,4 +36,8 @@ export class Navbar implements OnInit {
   toggleProfileMenu(): void {
     this.profileMenuOpen = !this.profileMenuOpen;
   }
+
+  gotoProfile(){
+    this.router.navigate(['/employee/profile'])
+  }
 }

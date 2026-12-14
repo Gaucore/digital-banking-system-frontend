@@ -20,12 +20,37 @@ export interface ICustomerResponse {
 }
 
 export interface IAccountResponse {
-  id: number
-  accountNumber: string
-  customerCode: string
-  customerName: string
-  accountType: string
-  balance: number
-  status: string
-  createdAt: string
+  id: number;
+  accountNumber: string;
+  customerCode: string;
+  customerName: string;
+  accountType: string;
+  balance: number;
+  status: string;
+  createdAt: string;
+}
+
+export interface EmployeeResponse {
+  id: number;
+  employeeCode: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  email: string;
+  mobileNumber: string;
+  designation: string;
+  branch: string;
+  joiningDate: string;
+  salary: number;
+  address: string;
+  username: string;
+  role: string;
+  status: string;
+}
+
+export interface InternetBankingResponse {
+  customerCode: string;
+  username: string;
+  role: string;
+  message: string;
 }
