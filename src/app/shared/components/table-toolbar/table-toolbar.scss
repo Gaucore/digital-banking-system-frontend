@@ -1,11 +1,9 @@
-@use '../../../assets/scss/spacing' as s;
-
 .toolbar {
   display: flex;
-  gap: s.$space-3;
+  gap: 12px;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: s.$space-5;
+  margin-bottom: 20px;
 }
 
 .toolbar input {

@@ -61,9 +61,35 @@ export const EMPLOYEE_MENU: SidebarMenu[] = [
   {
     title: 'Loans',
     icon: 'request_quote',
-    route: '/employee/loans',
+    expanded: false,
+    children: [
+      {
+        title: 'Dashboard',
+        icon: 'dashboard',
+        route: '/employee/loans/dashboard',
+      },
+      {
+        title: 'Pending Loans',
+        icon: 'hourglass_top',
+        route: '/employee/loans/pending',
+      },
+      {
+        title: 'Approved Loans',
+        icon: 'verified',
+        route: '/employee/loans/approved',
+      },
+      {
+        title: 'Disbursed Loans',
+        icon: 'account_balance_wallet',
+        route: '/employee/loans/disbursed',
+      },
+      {
+        title: 'Closed Loans',
+        icon: 'task_alt',
+        route: '/employee/loans/closed',
+      },
+    ],
   },
-
   {
     title: 'Profile',
     icon: 'person',

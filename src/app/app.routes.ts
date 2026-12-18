@@ -94,6 +94,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/internet-banking/internet-banking').then((m) => m.InternetBanking),
       },
+       {
+        path: 'loans/dashboard',
+        loadComponent: () =>
+          import('./features/loan/employee/loan_dashboard/loan_dashboard').then((m) => m.LoanDashboard),
+      },
       {
         path: '',
         redirectTo: 'dashboard',

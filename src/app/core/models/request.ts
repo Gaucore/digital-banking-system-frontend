@@ -36,3 +36,24 @@ export interface EnableInternetBankingRequest {
   username: string;
   password: string;
 }
+
+export interface LoanResponse {
+  id: number;
+  loanNumber: string;
+  customerCode: string;
+  customerName: string;
+  loanType: string;
+  loanAmount: number;
+  interestRate: number;
+  tenureMonths: number;
+  emiAmount: number;
+  approvedAmount: number;
+  disbursedAmount: number;
+  remainingAmount: number;
+  status: string;
+  remarks: string;
+  approvedBy: string;
+  approvedAt: string;
+  disbursedAt: string;
+  createdAt: string;
+}

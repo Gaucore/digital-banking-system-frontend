@@ -31,3 +31,10 @@ export const Transaction_url_api = {
   withdraw: `${Transaction_url}/deposit`,
   transfer: `${API_URL}/transactions/transfer`,
 };
+
+export const Loan_url = {
+  dashboard: `${API_URL}/employee/loans/dashboard`,
+  pending: `${API_URL}/employee/loans/pending`,
+  approve: `${API_URL}/employee/loans/approve`,
+  disburse: `${API_URL}/employee/loans/disburse`,
+};

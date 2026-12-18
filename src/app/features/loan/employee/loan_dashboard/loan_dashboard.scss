@@ -1,0 +1,113 @@
+:host {
+  display: block;
+}
+
+.dashboard-card {
+  display: block;
+  transition: 0.25s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 74px;
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+
+  .material-icons {
+    font-size: 24px;
+  }
+}
+
+.card-content {
+  flex: 1;
+}
+
+.label {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.card-content h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.blue .icon-box {
+  background: #e0ecff;
+  color: #2563eb;
+}
+
+.orange .icon-box {
+  background: #fff3d8;
+  color: #d97706;
+}
+
+.green .icon-box {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.red .icon-box {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.purple .icon-box {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.success .icon-box {
+  background: #dcfce7;
+  color: #059669;
+}
+
+.teal .icon-box {
+  background: #cffafe;
+  color: #0891b2;
+}
+
+.dark .icon-box {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+@media (max-width: 768px) {
+  .stat-card {
+    min-height: 68px;
+  }
+
+  .icon-box {
+    width: 44px;
+    height: 44px;
+
+    .material-icons {
+      font-size: 20px;
+    }
+  }
+
+  .card-content h3 {
+    font-size: 22px;
+  }
+}
