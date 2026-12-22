@@ -57,3 +57,22 @@ export interface LoanResponse {
   disbursedAt: string;
   createdAt: string;
 }
+
+export interface ApproveLoanRequest {
+  loanNumber: string;
+  approvedAmount: number;
+  interestRate: number;
+  tenureMonths: number;
+  remarks: string;
+}
+
+export interface DisburseLoanRequest {
+  loanNumber: string;
+  disbursedAmount: number;
+  remarks: string;
+}
+
+export interface CloseLoanRequest {
+  loanNumber: string;
+  remarks: string;
+}

@@ -1,0 +1,31 @@
+<div class="page">
+  <a class="user" routerLink="/customer/profile">
+    <span class="face">{{ profile()?.firstName?.charAt(0) }}</span>
+    <span class="who">
+      <b>{{ profile()?.firstName }} {{ profile()?.lastName }}</b>
+      <small>View my profile</small>
+    </span>
+    <span class="id">{{ profile()?.customerCode }}</span>
+  </a>
+
+  <nav aria-label="All menus">
+    @for (item of menu; track item.route) {
+      @if (item.route === '/customer/fd') { <p class="group">Save and borrow</p> }
+      @if (item.route === '/customer/profile') { <p class="group">Your account</p> }
+      <a class="item" [routerLink]="item.route">
+        <span class="material-icons-outlined" aria-hidden="true">{{ item.icon }}</span>
+        {{ item.title }}
+      </a>
+    }
+  </nav>
+
+  <button class="item logout" (click)="logout()">
+    <span class="material-icons-outlined" aria-hidden="true">logout</span>
+    Log out
+  </button>
+
+  <p class="safe">
+    <span class="material-icons-outlined" aria-hidden="true">shield</span>
+    Never share your OTP, PIN or password with anyone.
+  </p>
+</div>

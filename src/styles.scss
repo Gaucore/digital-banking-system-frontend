@@ -283,3 +283,22 @@ ANIMATION
     transform: translateY(0);
   }
 }
+
+/* ===== paste at the end of the global src/styles.scss ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (max-width: 991px) {
+  .app-layout .main-wrapper {
+    margin-left: 0;
+    width: 100%;
+    min-width: 0;
+  }
+  .app-layout .content {
+    padding: 0;
+    min-width: 0;
+  }
+}

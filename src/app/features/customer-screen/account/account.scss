@@ -1,0 +1,210 @@
+.page {
+  --p: #5b3df5;
+  --ink: #1c2540;
+  --mute: #68738f;
+  --line: #e6e8fb;
+  min-height: 100%;
+  padding: clamp(12px, 3vw, 28px);
+  color: var(--ink);
+  font-family: Poppins, sans-serif;
+  background:
+    repeating-radial-gradient(circle at 100% 0, transparent 0 17px, #5b3df512 17px 18px),
+    linear-gradient(180deg, #ece8ff, #f8f9ff 45%, #eefaff);
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(22px, 5vw, 28px);
+  }
+  .alert {
+    color: #b42318;
+  }
+  .hero {
+    padding: 20px;
+    margin-bottom: 14px;
+    border-radius: 26px;
+    color: #fff;
+    background:
+      repeating-radial-gradient(circle at 92% 8%, transparent 0 9px, #ffffff17 9px 10px),
+      linear-gradient(145deg, #160b52, #3a22b8 55%, #6a4bff);
+    box-shadow: 0 20px 36px -14px #3a22b88c;
+  }
+  .hero strong {
+    display: block;
+    font-size: clamp(28px, 9vw, 42px);
+    overflow-wrap: anywhere;
+  }
+  .split {
+    display: grid;
+    // grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .split div {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #ffffff1c;
+    font-size: 12px;
+  }
+  .split b {
+    display: block;
+    font-size: clamp(13px, 4vw, 18px);
+    overflow-wrap: anywhere;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 14px;
+  }
+  .card {
+    padding: 18px;
+    border: 1px solid #fff;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 12px 28px -14px #3a22b866;
+    text-transform: capitalize;
+  }
+  .card strong {
+    display: block;
+    margin: 10px 0;
+    font-size: 28px;
+  }
+  .line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .status {
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: #dcfae9;
+    color: #087a43;
+    font-size: 11px;
+  }
+  .btn,
+  button,
+  input,
+  select {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  input,
+  select {
+    width: 100%;
+    font-size: 16px;
+  }
+  .btn {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--p);
+    background: #ede9ff;
+    border: 0;
+  }
+  .btn.main,
+  .chips .on {
+    background: var(--p);
+    border-color: var(--p);
+    color: #fff;
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 10px;
+  }
+  .chips button {
+    flex: none;
+    border-radius: 99px;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 8px;
+    align-items: end;
+    margin-bottom: 8px;
+  }
+  label {
+    display: grid;
+    gap: 2px;
+    color: var(--mute);
+    font-size: 11px;
+  }
+  h2 {
+    margin: 16px 4px 8px;
+    font-size: 13px;
+    color: var(--mute);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+  }
+  .row > .material-icons {
+    flex: 0 0 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fde5e5;
+    color: #b42318;
+    font-size: 18px;
+  }
+  .row.credit > .material-icons {
+    background: #dcfae9;
+    color: #087a43;
+  }
+  .info {
+    flex: 1;
+    display: grid;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  small {
+    color: var(--mute);
+    font-size: 11px;
+    text-transform: capitalize;
+  }
+  .money {
+    display: grid;
+    text-align: right;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .credit .money b {
+    color: #087a43;
+  }
+  :focus-visible {
+    outline: 3px solid #a996ff;
+    outline-offset: 2px;
+  }
+  @media (max-width: 360px) {
+    .row {
+      flex-wrap: wrap;
+    }
+    .money {
+      flex-basis: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding-left: 50px;
+    }
+  }
+}

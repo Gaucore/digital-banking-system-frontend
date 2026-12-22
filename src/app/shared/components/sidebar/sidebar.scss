@@ -252,3 +252,51 @@
     height: calc(100vh - 24px);
   }
 }
+
+/* ===== MOBILE DRAWER: paste at the end of sidebar.scss ===== */
+@media (max-width: 991px) {
+  :host {
+    width: 0;
+    flex: none;
+  }
+
+  .sidebar {
+    left: 0;
+    top: 0;
+    z-index: 1200;
+    width: min(290px, 85vw);
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0 22px 22px 0;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.25s,
+      visibility 0.25s;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: 0 20px 60px rgba(28, 37, 64, 0.3);
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(28, 37, 64, 0.45);
+  }
+
+  .logo {
+    height: 72px;
+    padding: 0 18px;
+  }
+  .logo span {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .menu-header {
+    height: 50px;
+  }
+}

@@ -37,4 +37,13 @@ export const Loan_url = {
   pending: `${API_URL}/employee/loans/pending`,
   approve: `${API_URL}/employee/loans/approve`,
   disburse: `${API_URL}/employee/loans/disburse`,
+  reject: `${API_URL}/employee/loans/reject`,
+  close: `${API_URL}/employee/loans/close`,
+};
+
+export const CustomerPortal_url = {
+  profile: `${Customer_url}/profile`,
+  accounts: `${Customer_url}/accounts`,
+  transactions: `${Customer_url}/transactions`,
+  beneficiaries: `${Customer_url}/beneficiaries`,
 };

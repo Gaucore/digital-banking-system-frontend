@@ -1,0 +1,360 @@
+
+.dash {
+  --p: #5b3df5;
+  --ink: #1c2540;
+  --mute: #68738f;
+  --line: #e6e8fb;
+  // padding: clamp(12px, 3vw, 28px);
+  color: var(--ink);
+  font-family: Poppins, sans-serif;
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(20px, 4vw, 28px);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+  }
+  header p {
+    margin: 2px 0 0;
+    color: var(--mute);
+    font-size: 13px;
+  }
+  .pill {
+    // padding: 5px 14px;
+    border-radius: 99px;
+    background: #dcfae9;
+    color: #087a43;
+    font-size: 12px;
+    text-transform: capitalize;
+  }
+  .alert {
+    color: #b42318;
+  }
+  .hero {
+    padding: clamp(18px, 3vw, 28px);
+    border-radius: 24px;
+    color: #fff;
+    background:
+      radial-gradient(circle at 90% 0, #8f73ff, transparent 55%),
+      linear-gradient(135deg, #2c1796, #5b3df5);
+    box-shadow: 0 18px 36px #5b3df540;
+  }
+  .hero strong {
+    display: block;
+    margin: 2px 0 18px;
+    font-size: clamp(30px, 7vw, 46px);
+  }
+  .accounts {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  article {
+    flex: 0 0 min(260px, 85%);
+    display: grid;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid #ffffff38;
+    border-radius: 16px;
+    background: #ffffff1a;
+    font-size: 12px;
+    scroll-snap-align: start;
+    text-transform: capitalize;
+  }
+  article b {
+    font-size: 21px;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+  nav a {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 14px 4px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  nav .material-icons {
+    color: var(--p);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .panel {
+    padding: clamp(14px, 2vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 10px 30px #5b3df50f;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    align-items: end;
+    margin-bottom: 8px;
+  }
+  label {
+    display: grid;
+    gap: 2px;
+    color: var(--mute);
+    font-size: 11px;
+  }
+  input,
+  select,
+  button {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f8f9ff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+  }
+  button {
+    border: 0;
+    background: var(--p);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .ghost {
+    background: #ede9ff;
+    color: var(--p);
+  }
+  .wide {
+    margin-top: 12px;
+  }
+  :focus-visible {
+    outline: 3px solid #a996ff;
+    outline-offset: 2px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .row > span {
+    flex: 0 0 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #fde5e5;
+    color: #b42318;
+    font-size: 18px;
+  }
+  .row > .avatar {
+    background: #ede9ff;
+    color: var(--p);
+    font-weight: 700;
+  }
+  .credit > span {
+    background: #dcfae9;
+    color: #087a43;
+  }
+  .info {
+    flex: 1;
+    display: grid;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  small {
+    color: var(--mute);
+    font-size: 11px;
+    text-transform: capitalize;
+  }
+  .money {
+    display: grid;
+    text-align: right;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .credit .money b {
+    color: #087a43;
+  }
+  .add {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 420px) {
+    nav {
+      gap: 6px;
+    }
+    .row {
+      gap: 8px;
+    }
+    .row > span {
+      flex-basis: 34px;
+      height: 34px;
+    }
+    .money {
+      font-size: 12px;
+    }
+    .money small {
+      font-size: 10px;
+    }
+  }
+}
+
+/* ===== MOBILE SKIN: paste at the very end of dashboard.scss ===== */
+@media (max-width: 991px) {
+  .dash {
+    min-height: 100%;
+    padding: 14px 12px 24px;
+    background:
+      repeating-radial-gradient(circle at 100% 0, transparent 0 17px, #5b3df512 17px 18px),
+      repeating-radial-gradient(circle at 0 62%, transparent 0 23px, #0ea5a40e 23px 24px),
+      linear-gradient(180deg, #ece8ff, #f8f9ff 45%, #eefaff);
+
+    h1 {
+      font-size: clamp(20px, 6vw, 28px);
+      overflow-wrap: anywhere;
+    }
+    .pill {
+      flex: none;
+    }
+
+    .hero {
+      padding: 20px 16px;
+      border-radius: 28px;
+      background:
+        repeating-radial-gradient(circle at 92% 8%, transparent 0 9px, #ffffff17 9px 10px),
+        repeating-radial-gradient(circle at 70% -20%, transparent 0 13px, #7ff0d51c 13px 14px),
+        linear-gradient(145deg, #160b52, #3a22b8 55%, #6a4bff);
+      box-shadow:
+        0 22px 40px -12px #3a22b88c,
+        inset 0 1px 0 #ffffff40;
+    }
+    .hero strong {
+      font-size: clamp(28px, 10vw, 44px);
+      overflow-wrap: anywhere;
+    }
+    .accounts {
+      scrollbar-width: none;
+    }
+    article {
+      flex-basis: min(260px, 82%);
+      background: linear-gradient(135deg, #ffffff30, #ffffff0d);
+    }
+
+    nav {
+      gap: 2px;
+      padding: 10px 6px;
+      border: 1px solid #fff;
+      border-radius: 24px;
+      background: #ffffffd9;
+      box-shadow: 0 12px 28px -10px #3a22b840;
+    }
+    nav a {
+      padding: 4px 0;
+      border: 0;
+      background: none;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    nav .material-icons {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, #4527d9, #8f73ff);
+      box-shadow: 0 8px 16px -6px #5b3df5a6;
+    }
+    nav a:active .material-icons {
+      transform: scale(0.94);
+    }
+
+    .grid {
+      gap: 14px;
+    }
+    .panel {
+      padding: 20px 17px;
+      border-color: #fff;
+      border-radius: 24px;
+      background: #ffffffeb;
+    }
+    .filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    input,
+    select {
+      font-size: 16px;
+    } /* stops iPhone zooming on focus */
+    .row {
+      margin-bottom: 8px;
+      padding: 12px 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .row > span {
+      border-radius: 50%;
+    }
+  }
+}
+
+/* small phones: amount moves to its own line */
+@media (max-width: 360px) {
+  .dash {
+    padding-inline: 8px;
+
+    .row {
+      flex-wrap: wrap;
+    }
+    .money {
+      flex-basis: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 42px;
+    }
+    nav .material-icons {
+      width: 42px;
+      height: 42px;
+    }
+    .filters {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -86,3 +86,54 @@ export interface LoanDashboardResponse {
   approvedLoanApplications: PendingLoanResponse[];
   rejectedLoanApplications: PendingLoanResponse[];
 }
+
+
+export interface Profile {
+  customerCode: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  status: string;
+  username: string;
+}
+
+export interface Account {
+  accountNumber: string;
+  accountType: string;
+  balance: number;
+  accountStatus: string;
+}
+
+export interface Transaction {
+  transactionNumber: string;
+  transactionType: string;
+  fromAccountNumber: string | null;
+  toAccountNumber: string | null;
+  amount: number;
+  previousBalance: number;
+  currentBalance: number;
+  remarks: string;
+  transactionDate: string;
+}
+
+export interface Beneficiary {
+  beneficiaryCode: string;
+  nickname: string;
+  accountNumber: string;
+  accountHolderName: string;
+  accountType: string;
+  createdAt: string;
+}
+
+export interface NewBeneficiary {
+  accountNumber: string;
+  nickName: string;
+}
+
+export interface TransactionFilter {
+  accountNumber: string;
+  transactionType: string;
+  fromDate: string;
+  toDate: string;
+}

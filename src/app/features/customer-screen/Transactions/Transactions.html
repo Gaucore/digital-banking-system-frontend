@@ -1,0 +1,60 @@
+<div class="page">
+  <h1>Transactions</h1>
+  <section class="hero split">
+    <div>
+      Money in<b>{{ inr(moneyIn()) }}</b>
+    </div>
+    <div>
+      Money out<b>{{ inr(moneyOut()) }}</b>
+    </div>
+  </section>
+
+  <div class="chips">
+    @for (t of types; track t[0]) {
+      <button [class.on]="filter.transactionType === t[0]" (click)="setType(t[0])">
+        {{ t[1] }}
+      </button>
+    }
+  </div>
+  <div class="filters">
+    <label
+      >Account
+      <select [(ngModel)]="filter.accountNumber" (ngModelChange)="load()">
+        <option value="">All accounts</option>
+        @for (a of accounts(); track a.accountNumber) {
+          <option [value]="a.accountNumber">{{ a.accountNumber }}</option>
+        }
+      </select>
+    </label>
+    <label>From<input type="date" [(ngModel)]="filter.fromDate" (ngModelChange)="load()" /></label>
+    <label>To<input type="date" [(ngModel)]="filter.toDate" (ngModelChange)="load()" /></label>
+    <button (click)="clear()">Clear filters</button>
+  </div>
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Loading transactions</p>
+  } @else {
+    @for (d of days(); track d.date) {
+      <h2>{{ d.date | date: 'dd MMM yyyy' }}</h2>
+      @for (t of d.items; track t.transactionNumber) {
+        <div class="row" [class.credit]="isCredit(t)">
+          <span class="material-icons">{{ isCredit(t) ? 'south_west' : 'north_east' }}</span>
+          <div class="info">
+            <b>{{ t.remarks }}</b>
+            <small>{{ t.transactionType.replace('_', ' ').toLowerCase() }}</small>
+            <small>{{ t.transactionNumber }}</small>
+          </div>
+          <div class="money">
+            <b>{{ isCredit(t) ? '+' : '−' }}{{ inr(t.amount) }}</b>
+            <small>Balance {{ inr(t.currentBalance) }}</small>
+          </div>
+        </div>
+      }
+    } @empty {
+      <p>No transactions found. Try a wider date range.</p>
+    }
+  }
+</div>

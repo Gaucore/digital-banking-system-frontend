@@ -1,0 +1,34 @@
+<app-page-card>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="row">
+      <div class="col-md-6">
+        <app-form-field label="Loan Number" formControlName="loanNumber" [readonly]="true">
+        </app-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <app-form-field label="Approved Amount" type="number" formControlName="approvedAmount">
+        </app-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <app-form-field label="Interest Rate (%)" type="number" formControlName="interestRate">
+        </app-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <app-form-field label="Tenure (Months)" type="number" formControlName="tenureMonths">
+        </app-form-field>
+      </div>
+
+      <div class="col-12">
+        <app-form-field label="Remarks" formControlName="remarks"> </app-form-field>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn btn-secondary" (click)="dialogRef.close()">Cancel</button>
+      <button type="submit" class="btn btn-success">Approve Loan</button>
+    </div>
+  </form>
+</app-page-card>

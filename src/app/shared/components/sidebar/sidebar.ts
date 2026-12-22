@@ -1,11 +1,13 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { filter } from 'rxjs';
 import { MENU } from '../../../core/sidebar';
 import { LayoutService } from '../../../core/services/layout.service';
 import { SidebarMenu } from '../../../core/models/sidebar-menu';
 import { TokenStorageService } from '../../../core/storage/token-storage.service';
 import { EMPLOYEE_MENU } from '../../../core/employee-menu';
 import { CUSTOMER_MENU } from '../../../core/customer-menu';
-import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-sidebar',
@@ -16,29 +18,38 @@ import { RouterModule } from '@angular/router';
 export class Sidebar implements OnInit {
   layoutService = inject(LayoutService);
   tokenService = inject(TokenStorageService);
-
   menu: SidebarMenu[] = [];
 
-  constructor() {}
+  private media = window.matchMedia('(max-width: 991px)');
+  isMobile = signal(this.media.matches);
+  // desktop: the toggle shrinks the sidebar. mobile: the same toggle opens the drawer.
+  mini = computed(() => !this.isMobile() && this.layoutService.sidebarCollapsed());
+  mobileOpen = computed(() => this.isMobile() && this.layoutService.sidebarCollapsed());
+
+  constructor() {
+    const onChange = (e: MediaQueryListEvent) => this.isMobile.set(e.matches);
+    this.media.addEventListener('change', onChange);
+    inject(DestroyRef).onDestroy(() => this.media.removeEventListener('change', onChange));
+
+    inject(Router)
+      .events.pipe(
+        filter((e) => e instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.close());
+  }
 
   ngOnInit(): void {
-    const role = this.tokenService.getRole();
-    switch (role) {
-      case 'ADMIN':
-        this.menu = MENU;
-        break;
+    const menus: Record<string, SidebarMenu[]> = {
+      ADMIN: MENU,
+      EMPLOYEE: EMPLOYEE_MENU,
+      CUSTOMER: CUSTOMER_MENU,
+    };
+    this.menu = menus[this.tokenService.getRole() ?? ''] ?? [];
+  }
 
-      case 'EMPLOYEE':
-        this.menu = EMPLOYEE_MENU;
-        break;
-
-      case 'CUSTOMER':
-        this.menu = CUSTOMER_MENU;
-        break;
-
-      default:
-        this.menu = [];
-    }
+  close() {
+    if (this.mobileOpen()) this.layoutService.toggleSidebar();
   }
 
   toggle(item: any) {

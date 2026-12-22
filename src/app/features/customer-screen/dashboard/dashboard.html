@@ -1,0 +1,123 @@
+<div class="dash">
+  <header>
+    <div>
+      <h1>Hello, {{ name() }}</h1>
+      <p>Customer ID {{ profile()?.customerCode }}</p>
+    </div>
+    @if (profile(); as p) {
+      <span class="pill">{{ label(p.status) }}</span>
+    }
+  </header>
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+
+  <section class="hero">
+    <span>Total balance</span>
+    <strong>{{ inr(total()) }}</strong>
+    <div class="accounts">
+      @for (a of accounts(); track a.accountNumber) {
+        <article>
+          <span>{{ label(a.accountType) }} account, {{ label(a.accountStatus) }}</span>
+          <b>{{ inr(a.balance) }}</b>
+          <span>{{ a.accountNumber }}</span>
+        </article>
+      } @empty {
+        <article>No accounts yet.</article>
+      }
+    </div>
+  </section>
+
+  <nav aria-label="Quick actions">
+    @for (x of actions; track x.route) {
+      <a [routerLink]="x.route"
+        ><span class="material-icons">{{ x.icon }}</span
+        >{{ x.label }}</a
+      >
+    }
+  </nav>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Transactions</h2>
+      <div class="filters">
+        <select [(ngModel)]="filter.accountNumber" aria-label="Account">
+          <option value="">All accounts</option>
+          @for (a of accounts(); track a.accountNumber) {
+            <option [value]="a.accountNumber">{{ a.accountNumber }}</option>
+          }
+        </select>
+        <select [(ngModel)]="filter.transactionType" aria-label="Type">
+          <option value="">All types</option>
+          <option value="DEPOSIT">Deposit</option>
+          <option value="WITHDRAW">Withdraw</option>
+          <option value="TRANSFER">Transfer</option>
+          <option value="LOAN_REPAYMENT">Loan repayment</option>
+        </select>
+        <label>From<input type="date" [(ngModel)]="filter.fromDate" /></label>
+        <label>To<input type="date" [(ngModel)]="filter.toDate" /></label>
+        <button (click)="loadTxns()">Apply filters</button>
+        <button class="ghost" (click)="clearFilters()">Clear</button>
+      </div>
+
+      @for (t of visible(); track t.transactionNumber) {
+        <div class="row" [class.credit]="isCredit(t)">
+          <span class="material-icons">{{ isCredit(t) ? 'south_west' : 'north_east' }}</span>
+          <div class="info">
+            <b>{{ t.remarks }}</b>
+            <small
+              >{{ label(t.transactionType) }}, {{ t.transactionDate | date: 'dd MMM yyyy' }}</small
+            >
+            <small>{{ t.transactionNumber }}</small>
+          </div>
+          <div class="money">
+            <b>{{ isCredit(t) ? '+' : '−' }}{{ inr(t.amount) }}</b>
+            <small>Balance {{ inr(t.currentBalance) }}</small>
+          </div>
+        </div>
+      } @empty {
+        <p>
+          {{
+            loading() ? 'Loading transactions' : 'No transactions found. Try a wider date range.'
+          }}
+        </p>
+      }
+      @if (txns().length > 6) {
+        <button class="ghost wide" (click)="showAll.set(!showAll())">
+          {{ showAll() ? 'Show fewer' : 'Show all ' + txns().length + ' transactions' }}
+        </button>
+      }
+    </section>
+
+    <section class="panel">
+      <h2>Beneficiaries</h2>
+      @for (b of beneficiaries(); track b.beneficiaryCode) {
+        <div class="row">
+          <span class="avatar">{{ b.nickname.charAt(0) }}</span>
+          <div class="info">
+            <b>{{ b.nickname }}</b>
+            <small>{{ b.accountHolderName }}, {{ label(b.accountType) }}</small>
+            <small>{{ b.accountNumber }}</small>
+          </div>
+        </div>
+      } @empty {
+        <p>Add someone you pay often.</p>
+      }
+      <div class="add">
+        <input
+          [(ngModel)]="form.accountNumber"
+          placeholder="Account number"
+          aria-label="Account number"
+        />
+        <input [(ngModel)]="form.nickName" placeholder="Nickname" aria-label="Nickname" />
+        <button
+          (click)="addBeneficiary()"
+          [disabled]="saving() || !form.accountNumber || !form.nickName"
+        >
+          Add beneficiary
+        </button>
+        <p role="status">{{ message() }}</p>
+      </div>
+    </section>
+  </div>
+</div>

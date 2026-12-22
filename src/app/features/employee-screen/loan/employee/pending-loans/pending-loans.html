@@ -1,0 +1,18 @@
+<app-page-header title="Pending Loan Applications" subtitle="Review and Process Loan Requests">
+</app-page-header>
+
+<app-page-card>
+  @if (loading()) {
+    <div class="text-center py-5">Loading...</div>
+  }
+
+  <ag-grid-angular
+    class="ag-theme-quartz grid"
+    [rowData]="loans()"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [pagination]="true"
+    [paginationPageSize]="10"
+  >
+  </ag-grid-angular>
+</app-page-card>

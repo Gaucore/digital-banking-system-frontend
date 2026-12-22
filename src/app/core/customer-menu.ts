@@ -1,4 +1,4 @@
-import { SidebarMenu } from "./models/sidebar-menu";
+import { SidebarMenu } from './models/sidebar-menu';
 
 export const CUSTOMER_MENU: SidebarMenu[] = [
   {
@@ -41,5 +41,29 @@ export const CUSTOMER_MENU: SidebarMenu[] = [
     title: 'Profile',
     icon: 'person',
     route: '/customer/profile',
-  }
+  },
+];
+
+export const CUSTOMER_BOTTOM_MENU: SidebarMenu[] = [
+  {
+    title: 'Dashboard',
+    icon: 'dashboard',
+    route: '/customer/dashboard',
+  },
+
+  {
+    title: 'My Accounts',
+    icon: 'account_balance',
+    route: '/customer/accounts',
+  },
+  {
+    title: 'Transactions',
+    icon: 'receipt_long',
+    route: '/customer/transactions',
+  },
+  {
+    title: 'Profile',
+    icon: 'person',
+    route: '/customer/profile',
+  },
 ];

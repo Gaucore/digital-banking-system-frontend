@@ -1,19 +1,20 @@
-<div class="sidebar" [class.collapsed]="layoutService.sidebarCollapsed()">
+@if (mobileOpen()) {
+  <div class="backdrop" (click)="close()"></div>
+}
+
+<div class="sidebar" [class.collapsed]="mini()" [class.open]="mobileOpen()">
   <div class="logo">
-    @if (!layoutService.sidebarCollapsed()) {
-      <span>
-        <span class="material-icons">account_balance</span>
-        Digital Banking
-      </span>
-    } @else {
+    <span>
       <span class="material-icons">account_balance</span>
-    }
+      @if (!mini()) {
+        Digital Banking
+      }
+    </span>
   </div>
 
   <div class="menu">
     @for (item of menu; track item.title) {
       <div class="menu-item">
-        <!-- Main Menu -->
         <div
           class="menu-header"
           [routerLink]="!item.children ? item.route : null"
@@ -21,24 +22,19 @@
           (click)="item.children ? toggle(item) : null"
         >
           <div class="menu-title">
-            <span class="material-icons">
-              {{ item.icon }}
-            </span>
-
-            @if (!layoutService.sidebarCollapsed()) {
+            <span class="material-icons">{{ item.icon }}</span>
+            @if (!mini()) {
               <span>{{ item.title }}</span>
             }
           </div>
-
-          @if (item.children && !layoutService.sidebarCollapsed()) {
-            <span class="material-icons arrow">
-              {{ item.expanded ? 'expand_less' : 'expand_more' }}
-            </span>
+          @if (item.children && !mini()) {
+            <span class="material-icons arrow">{{
+              item.expanded ? 'expand_less' : 'expand_more'
+            }}</span>
           }
         </div>
 
-        <!-- Sub Menu -->
-        @if (item.expanded && !layoutService.sidebarCollapsed()) {
+        @if (item.expanded && !mini()) {
           <div class="submenu">
             @for (child of item.children; track child.title) {
               <a
@@ -47,10 +43,7 @@
                 routerLinkActive="active"
                 [routerLinkActiveOptions]="{ exact: true }"
               >
-                <span class="material-icons">
-                  {{ child.icon }}
-                </span>
-
+                <span class="material-icons">{{ child.icon }}</span>
                 <span>{{ child.title }}</span>
               </a>
             }

@@ -1,5 +1,5 @@
-import { AdminDashboard } from './features/dashboard/admin/admin-dashboard/admin-dashboard';
-import { EmployeeDashboard } from './features/dashboard/employee/employee-dashboard/employee-dashboard';
+
+import { EmployeeDashboard } from './features/employee-screen/employee-dashboard/employee-dashboard';
 import { Routes } from '@angular/router';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
 import { Login } from './features/authentication/login/login';
@@ -22,13 +22,13 @@ export const routes: Routes = [
       role: 'ADMIN',
     },
     children: [
-      {
-        path: 'dashboard',
-        loadComponent: () =>
-          import('./features/dashboard/admin/admin-dashboard/admin-dashboard').then(
-            (m) => m.AdminDashboard,
-          ),
-      },
+      // {
+      //   path: 'dashboard',
+      //   loadComponent: () =>
+      //     import('./features/dashboard/admin/admin-dashboard/admin-dashboard').then(
+      //       (m) => m.AdminDashboard,
+      //     ),
+      // },
 
       {
         path: '',
@@ -47,14 +47,14 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         loadComponent: () =>
-          import('./features/dashboard/employee/employee-dashboard/employee-dashboard').then(
+          import('./features/employee-screen/employee-dashboard/employee-dashboard').then(
             (m) => m.EmployeeDashboard,
           ),
       },
       {
         path: 'customers',
         loadComponent: () =>
-          import('./features/customer/pages/customer-list/customer-list').then(
+          import('./features/employee-screen/pages/customer-list/customer-list').then(
             (m) => m.CustomerList,
           ),
       },
@@ -62,42 +62,65 @@ export const routes: Routes = [
       {
         path: 'customers/add',
         loadComponent: () =>
-          import('./features/customer/pages/customer-add/customer-add').then((m) => m.CustomerAdd),
+          import('./features/employee-screen/pages/customer-add/customer-add').then((m) => m.CustomerAdd),
       },
       {
         path: 'accounts/open',
         loadComponent: () =>
-          import('./features/account/pages/open-account/open-account').then((m) => m.OpenAccount),
+          import('./features/employee-screen/open-account/open-account').then((m) => m.OpenAccount),
       },
       {
         path: 'accounts/deposit',
         loadComponent: () =>
-          import('./features/transaction/pages/deposit/deposit').then((m) => m.Deposit),
+          import('./features/employee-screen/pages/deposit/deposit').then((m) => m.Deposit),
       },
       {
         path: 'accounts/withdraw',
         loadComponent: () =>
-          import('./features/transaction/pages/withdraw/withdraw').then((m) => m.Withdraw),
+          import('./features/employee-screen/pages/withdraw/withdraw').then((m) => m.Withdraw),
       },
       {
         path: 'accounts/transfer',
         loadComponent: () =>
-          import('./features/transaction/pages/transfer/transfer').then((m) => m.Transfer),
+          import('./features/employee-screen/pages/transfer/transfer').then((m) => m.Transfer),
       },
       {
         path: 'profile',
         loadComponent: () =>
-          import('./features/employee-profile/employee-profile').then((m) => m.EmployeeProfile),
+          import('./features/employee-screen/employee-profile/employee-profile').then((m) => m.EmployeeProfile),
       },
       {
         path: 'internetbaking',
         loadComponent: () =>
-          import('./features/internet-banking/internet-banking').then((m) => m.InternetBanking),
+          import('./features/employee-screen/internet-banking/internet-banking').then((m) => m.InternetBanking),
       },
-       {
+      {
         path: 'loans/dashboard',
         loadComponent: () =>
-          import('./features/loan/employee/loan_dashboard/loan_dashboard').then((m) => m.LoanDashboard),
+          import('./features/employee-screen/loan/employee/loan_dashboard/loan_dashboard').then(
+            (m) => m.LoanDashboard,
+          ),
+      },
+      {
+        path: 'loans/pending',
+        loadComponent: () =>
+          import('./features/employee-screen/loan/employee/pending-loans/pending-loans').then(
+            (m) => m.PendingLoans,
+          ),
+      },
+      {
+        path: 'loans/approved',
+        loadComponent: () =>
+          import('./features/employee-screen/loan/employee/approved-loans/approved-loans').then(
+            (m) => m.ApprovedLoans,
+          ),
+      }, 
+      {
+        path: 'loans/disbursed',
+        loadComponent: () =>
+          import('./features/employee-screen/loan/employee/disbursed-loans/disbursed-loans').then(
+            (m) => m.DisbursedLoans,
+          ),
       },
       {
         path: '',
@@ -118,9 +141,24 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         loadComponent: () =>
-          import('./features/dashboard/customer/customer-dashboard/customer-dashboard').then(
+          import('./features/customer-screen/dashboard/dashboard').then(
             (m) => m.CustomerDashboard,
           ),
+      },
+       {
+        path: 'accounts',
+        loadComponent: () =>
+          import('./features/customer-screen/account/account').then((m) => m.MyAccountsComponent),
+      }, 
+      {
+        path: 'transactions',
+        loadComponent: () =>
+          import('./features/customer-screen/Transactions/Transactions').then((m) => m.MyTransactionsComponent),
+      }, 
+      {
+        path: 'menu',
+        loadComponent: () =>
+          import('./features/customer-screen/menu/menu').then((m) => m.Menu),
       },
 
       {

@@ -1,0 +1,36 @@
+<div class="page">
+  <h1>My accounts</h1>
+  <section class="hero">
+    <span>Total balance</span>
+    <strong>{{ inr(total()) }}</strong>
+  </section>
+
+  <div class="cards">
+    @for (a of accounts(); track a.accountNumber) {
+      <section class="card">
+        <div class="line">
+          <b>{{ a.accountType.toLowerCase() }} account</b>
+          <span class="status">{{ a.accountStatus.toLowerCase() }}</span>
+        </div>
+        <strong>{{ inr(a.balance) }}</strong>
+        <div class="line">
+          <span>{{ a.accountNumber }}</span>
+          <!-- <button (click)="copy(a.accountNumber)">
+            {{ copied() === a.accountNumber ? 'Copied' : 'Copy' }}
+          </button> -->
+        </div>
+        <div class="split">
+          <!-- <a class="btn main" routerLink="/customer/transfer">Transfer</a> -->
+          <a
+            class="btn"
+            routerLink="/customer/transactions"
+            [queryParams]="{ accountNumber: a.accountNumber }"
+            >Transactions</a
+          >
+        </div>
+      </section>
+    } @empty {
+      <p>{{ state() }}</p>
+    }
+  </div>
+</div>

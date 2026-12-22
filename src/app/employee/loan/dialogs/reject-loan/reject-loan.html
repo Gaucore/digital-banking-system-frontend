@@ -1,0 +1,19 @@
+<app-page-card>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="row">
+      <div class="col-md-12">
+        <app-form-field label="Loan Number" formControlName="loanNumber" [readonly]="true">
+        </app-form-field>
+      </div>
+
+      <div class="col-md-12">
+        <app-form-field label="Reject Reason" formControlName="remarks"> </app-form-field>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn btn-secondary" (click)="close()">Cancel</button>
+      <button class="btn btn-danger" type="submit">Reject Loan</button>
+    </div>
+  </form>
+</app-page-card>
