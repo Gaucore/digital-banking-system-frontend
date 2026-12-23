@@ -1,5 +1,12 @@
 <div class="page">
-  <h1>Transactions</h1>
+  <div class="title-bar">
+    <h1>Transactions</h1>
+    <button type="button" class="download" (click)="openStatement()">
+      <span class="material-icons" aria-hidden="true">download</span>
+      Statement
+    </button>
+  </div>
+
   <section class="hero split">
     <div>
       Money in<b>{{ inr(moneyIn()) }}</b>
@@ -57,4 +64,41 @@
       <p>No transactions found. Try a wider date range.</p>
     }
   }
+
+  <dialog #sheet aria-labelledby="statement-title">
+    <div class="sheet">
+      <div class="title-bar">
+        <h3 id="statement-title">Download statement</h3>
+        <button type="button" (click)="closeStatement()">Close</button>
+      </div>
+      <label
+        >Account
+        <select [(ngModel)]="statement.accountNumber">
+          @for (a of accounts(); track a.accountNumber) {
+            <option [value]="a.accountNumber">{{ a.accountNumber }}</option>
+          }
+        </select>
+      </label>
+      <div class="pair">
+        <label>From<input type="date" [max]="today" [(ngModel)]="statement.fromDate" /></label>
+        <label>To<input type="date" [max]="today" [(ngModel)]="statement.toDate" /></label>
+      </div>
+      @if (statementError()) {
+        <p class="alert" role="alert">{{ statementError() }}</p>
+      }
+      <div class="pair">
+        <button type="button" (click)="download('pdf')" [disabled]="downloading() !== null">
+          {{ downloading() === 'pdf' ? 'Preparing' : 'PDF' }}
+        </button>
+        <button
+          type="button"
+          class="primary"
+          (click)="download('excel')"
+          [disabled]="downloading() !== null"
+        >
+          {{ downloading() === 'excel' ? 'Preparing' : 'Excel' }}
+        </button>
+      </div>
+    </div>
+  </dialog>
 </div>

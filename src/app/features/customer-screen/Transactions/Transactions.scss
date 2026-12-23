@@ -15,8 +15,15 @@
     min-width: 0;
   }
   h1 {
-    margin: 0 0 14px;
+    margin: 0;
     font-size: clamp(22px, 5vw, 28px);
+  }
+  .title-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
   }
   .alert {
     color: #b42318;
@@ -114,21 +121,43 @@
     border: 0;
   }
   .btn.main,
-  .chips .on {
+  .chips .on,
+  button.download,
+  button.primary {
     background: var(--p);
     border-color: var(--p);
     color: #fff;
+  }
+  button.download {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+  button.download .material-icons {
+    font-size: 18px;
+  }
+  button:disabled {
+    opacity: 0.5;
   }
   .chips {
     display: flex;
     gap: 8px;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    margin-bottom: 10px;
+    padding: 4px;
+    scroll-padding-inline: 4px;
+    margin: 0 -4px 6px;
   }
   .chips button {
     flex: none;
     border-radius: 99px;
+    scroll-snap-align: start;
   }
   .filters {
     display: grid;
@@ -195,6 +224,44 @@
   :focus-visible {
     outline: 3px solid #a996ff;
     outline-offset: 2px;
+  }
+
+  // statement panel, opens from the bottom above the menu
+  dialog {
+    width: min(100%, 480px);
+    max-width: 100%;
+    max-height: 90dvh;
+    margin: auto auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    overflow-y: auto;
+    color: var(--ink);
+  }
+  dialog::backdrop {
+    background: #160b5280;
+  }
+  .sheet {
+    display: grid;
+    gap: 12px;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .sheet .title-bar {
+    margin: 0;
+  }
+  h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  // space so the last transaction scrolls clear of the bottom menu
+  @media (max-width: 991px) {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
   }
   @media (max-width: 360px) {
     .row {

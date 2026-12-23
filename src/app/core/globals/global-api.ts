@@ -7,6 +7,8 @@ const Customer_url = `${API_URL}/customers`;
 const Account_url = `${API_URL}/accounts`;
 const Transaction_url = `${API_URL}/transactions`;
 const Employee_url = `${API_URL}/employees`;
+const Statement_url = `${API_URL}/customer/statements`; // "customer", as in StatementController
+const beneficiaries_url = `${API_URL}/customer/beneficiaries`; // "customer", as in StatementController
 
 export const Login_url = {
   login: `${Auth_url}/login`,
@@ -28,7 +30,7 @@ export const Account_url_api = {
 
 export const Transaction_url_api = {
   deposit: `${Transaction_url}/deposit`,
-  withdraw: `${Transaction_url}/deposit`,
+  withdraw: `${Transaction_url}/withdraw`,
   transfer: `${API_URL}/transactions/transfer`,
 };
 
@@ -45,5 +47,13 @@ export const CustomerPortal_url = {
   profile: `${Customer_url}/profile`,
   accounts: `${Customer_url}/accounts`,
   transactions: `${Customer_url}/transactions`,
-  beneficiaries: `${Customer_url}/beneficiaries`,
+  beneficiaries: `${beneficiaries_url}`,
+};
+
+export const Statement_url_api = {
+  mini: (accountNumber: string) => `${Statement_url}/mini/${encodeURIComponent(accountNumber)}`,
+  dateRange: `${Statement_url}/date-range`,
+  monthly: `${Statement_url}/monthly`,
+  pdf: `${Statement_url}/pdf`,
+  excel: `${Statement_url}/excel`,
 };

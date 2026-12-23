@@ -37,10 +37,22 @@
     overflow-wrap: anywhere;
   }
   .split {
-    display: grid;
-    // grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     margin-top: 12px;
+  }
+
+  .split .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 12px;
+    text-align: center;
+    white-space: nowrap;
   }
   .split div {
     padding: 10px 12px;

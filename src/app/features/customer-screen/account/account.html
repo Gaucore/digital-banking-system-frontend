@@ -1,9 +1,5 @@
 <div class="page">
   <h1>My accounts</h1>
-  <section class="hero">
-    <span>Total balance</span>
-    <strong>{{ inr(total()) }}</strong>
-  </section>
 
   <div class="cards">
     @for (a of accounts(); track a.accountNumber) {
@@ -15,12 +11,14 @@
         <strong>{{ inr(a.balance) }}</strong>
         <div class="line">
           <span>{{ a.accountNumber }}</span>
-          <!-- <button (click)="copy(a.accountNumber)">
-            {{ copied() === a.accountNumber ? 'Copied' : 'Copy' }}
-          </button> -->
         </div>
         <div class="split">
-          <!-- <a class="btn main" routerLink="/customer/transfer">Transfer</a> -->
+          <a
+            class="btn main"
+            routerLink="/customer/statements"
+            [queryParams]="{ account: a.accountNumber }"
+            >Mini statement</a
+          >
           <a
             class="btn"
             routerLink="/customer/transactions"

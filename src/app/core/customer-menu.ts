@@ -42,6 +42,11 @@ export const CUSTOMER_MENU: SidebarMenu[] = [
     icon: 'person',
     route: '/customer/profile',
   },
+  // {
+  //   title: 'Statement',
+  //   icon: 'person',
+  //   route: '/customer/statements',
+  // },
 ];
 
 export const CUSTOMER_BOTTOM_MENU: SidebarMenu[] = [

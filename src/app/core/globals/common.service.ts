@@ -24,6 +24,11 @@ export class CommonService {
     });
   }
 
+  // for file downloads (PDF, Excel)
+  postBlob(url: string, body: any): Observable<Blob> {
+    return this.http.post(url, body, { responseType: 'blob' });
+  }
+
   delete<T>(url: string, headers?: HttpHeaders): Observable<T> {
     return this.http.delete<T>(url, {
       headers,

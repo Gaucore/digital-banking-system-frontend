@@ -1,4 +1,3 @@
-
 import { EmployeeDashboard } from './features/employee-screen/employee-dashboard/employee-dashboard';
 import { Routes } from '@angular/router';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
@@ -62,7 +61,9 @@ export const routes: Routes = [
       {
         path: 'customers/add',
         loadComponent: () =>
-          import('./features/employee-screen/pages/customer-add/customer-add').then((m) => m.CustomerAdd),
+          import('./features/employee-screen/pages/customer-add/customer-add').then(
+            (m) => m.CustomerAdd,
+          ),
       },
       {
         path: 'accounts/open',
@@ -87,12 +88,16 @@ export const routes: Routes = [
       {
         path: 'profile',
         loadComponent: () =>
-          import('./features/employee-screen/employee-profile/employee-profile').then((m) => m.EmployeeProfile),
+          import('./features/employee-screen/employee-profile/employee-profile').then(
+            (m) => m.EmployeeProfile,
+          ),
       },
       {
         path: 'internetbaking',
         loadComponent: () =>
-          import('./features/employee-screen/internet-banking/internet-banking').then((m) => m.InternetBanking),
+          import('./features/employee-screen/internet-banking/internet-banking').then(
+            (m) => m.InternetBanking,
+          ),
       },
       {
         path: 'loans/dashboard',
@@ -114,7 +119,7 @@ export const routes: Routes = [
           import('./features/employee-screen/loan/employee/approved-loans/approved-loans').then(
             (m) => m.ApprovedLoans,
           ),
-      }, 
+      },
       {
         path: 'loans/disbursed',
         loadComponent: () =>
@@ -141,24 +146,28 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         loadComponent: () =>
-          import('./features/customer-screen/dashboard/dashboard').then(
-            (m) => m.CustomerDashboard,
-          ),
+          import('./features/customer-screen/dashboard/dashboard').then((m) => m.CustomerDashboard),
       },
-       {
+      {
         path: 'accounts',
         loadComponent: () =>
           import('./features/customer-screen/account/account').then((m) => m.MyAccountsComponent),
-      }, 
+      },
       {
         path: 'transactions',
         loadComponent: () =>
-          import('./features/customer-screen/Transactions/Transactions').then((m) => m.MyTransactionsComponent),
-      }, 
+          import('./features/customer-screen/Transactions/Transactions').then(
+            (m) => m.MyTransactionsComponent,
+          ),
+      },
+      {
+        path: 'statements',
+        loadComponent: () =>
+          import('./features/customer-screen/statement/statement').then((m) => m.Statement),
+      },
       {
         path: 'menu',
-        loadComponent: () =>
-          import('./features/customer-screen/menu/menu').then((m) => m.Menu),
+        loadComponent: () => import('./features/customer-screen/menu/menu').then((m) => m.Menu),
       },
 
       {

@@ -87,7 +87,6 @@ export interface LoanDashboardResponse {
   rejectedLoanApplications: PendingLoanResponse[];
 }
 
-
 export interface Profile {
   customerCode: string;
   firstName: string;
@@ -136,4 +135,16 @@ export interface TransactionFilter {
   transactionType: string;
   fromDate: string;
   toDate: string;
+}
+
+export interface StatementRow {
+  transactionNumber: string;
+  transactionType: string;
+  fromAccountNumber: string | null;
+  toAccountNumber: string | null;
+  amount: number;
+  previousBalance: number;
+  currentBalance: number;
+  remarks: string | null;
+  transactionDate: string;
 }

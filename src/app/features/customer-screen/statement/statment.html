@@ -1,0 +1,83 @@
+<div class="page">
+  <h1>Statements</h1>
+
+  <div class="filters">
+    <label
+      >Account
+      <select [(ngModel)]="accountNumber" (ngModelChange)="reset()">
+        @for (a of accounts(); track a.accountNumber) {
+          <option [value]="a.accountNumber">{{ a.accountNumber }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <div class="chips">
+    @for (m of modes; track m.id) {
+      <button
+        [class.on]="mode() === m.id"
+        [attr.aria-pressed]="mode() === m.id"
+        (click)="setMode(m.id)"
+      >
+        {{ m.label }}
+      </button>
+    }
+  </div>
+
+  <div class="filters">
+    @if (mode() === 'monthly') {
+      <label
+        >Month<input
+          type="month"
+          [max]="today.slice(0, 7)"
+          [(ngModel)]="month"
+          (ngModelChange)="reset()"
+      /></label>
+    }
+    @if (mode() === 'range') {
+      <label
+        >From<input type="date" [max]="today" [(ngModel)]="fromDate" (ngModelChange)="reset()"
+      /></label>
+      <label
+        >To<input type="date" [max]="today" [(ngModel)]="toDate" (ngModelChange)="reset()"
+      /></label>
+    }
+    <button class="btn main" (click)="view()" [disabled]="loading()">
+      {{ loading() ? 'Loading' : 'View statement' }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <p class="alert" role="alert">{{ error() }}</p>
+  }
+
+  @if (rows(); as list) {
+    @for (t of list; track t.transactionNumber) {
+      <div class="row" [class.credit]="isCredit(t)">
+        <span class="material-icons">{{ isCredit(t) ? 'south_west' : 'north_east' }}</span>
+        <div class="info">
+          <b>{{ t.remarks || label(t.transactionType) }}</b>
+          <small>{{ t.transactionDate | date: 'dd MMM yyyy' }}</small>
+          <small>{{ t.transactionNumber }}</small>
+        </div>
+        <div class="money">
+          <b>{{ isCredit(t) ? '+' : '−' }}{{ inr(t.amount) }}</b>
+          <small>Balance {{ inr(t.currentBalance) }}</small>
+        </div>
+      </div>
+    } @empty {
+      <p>No transactions in this period.</p>
+    }
+  }
+
+  @if (mode() !== 'mini') {
+    <div class="filters">
+      <button class="btn" (click)="download('pdf')" [disabled]="downloading() !== null">
+        {{ downloading() === 'pdf' ? 'Preparing' : 'Download PDF' }}
+      </button>
+      <button class="btn main" (click)="download('excel')" [disabled]="downloading() !== null">
+        {{ downloading() === 'excel' ? 'Preparing' : 'Download Excel' }}
+      </button>
+    </div>
+  }
+</div>
