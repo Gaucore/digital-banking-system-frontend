@@ -1,0 +1,97 @@
+<div class="emp create">
+  <header>
+    <div>
+      <h1>Add employee</h1>
+      <p>All fields are required</p>
+    </div>
+    <a class="btn ghost" routerLink="/admin/employeelist">Back to list</a>
+  </header>
+
+  <form class="layout" [formGroup]="form" (ngSubmit)="save()">
+    <aside class="idcard">
+      <span class="brand"><span class="material-icons">account_balance</span> Digital Banking</span>
+      <div class="face">
+        {{ form.value.firstName?.charAt(0) }}{{ form.value.lastName?.charAt(0) }}
+      </div>
+      <h2>{{ form.value.firstName || 'New' }} {{ form.value.lastName || 'employee' }}</h2>
+      <p>{{ form.value.designation || 'Designation' }}</p>
+      <dl>
+        <div>
+          <dt>Branch</dt>
+          <dd>{{ form.value.branch || '-' }}</dd>
+        </div>
+        <div>
+          <dt>Mobile</dt>
+          <dd>{{ form.value.mobileNumber || '-' }}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>{{ form.value.email || '-' }}</dd>
+        </div>
+        <div>
+          <dt>Username</dt>
+          <dd>{{ form.value.username || '-' }}</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <div>
+      @for (s of sections; track s.title) {
+        <section class="panel">
+          <h2>{{ s.title }}</h2>
+          <div class="fields">
+            @for (f of s.fields; track f[0]) {
+              <label [class.bad]="invalid(f[0])" [class.wide]="f[0] === 'address'">
+                {{ f[1] }}
+                <span class="box">
+                  <span class="material-icons" aria-hidden="true">{{
+                    $any({
+                      firstName: 'person',
+                      lastName: 'person',
+                      email: 'mail',
+                      mobileNumber: 'call',
+                      address: 'home',
+                      designation: 'work',
+                      branch: 'account_balance',
+                      salary: 'payments',
+                      username: 'badge',
+                      password: 'lock',
+                    })[f[0]]
+                  }}</span>
+                  <input
+                    #field
+                    [type]="f[2]"
+                    [formControlName]="f[0]"
+                    [attr.autocomplete]="f[2] === 'password' ? 'new-password' : 'off'"
+                  />
+                  @if (f[2] === 'password') {
+                    <button
+                      type="button"
+                      class="eye"
+                      aria-label="Show or hide password"
+                      (click)="field.type = field.type === 'password' ? 'text' : 'password'"
+                    >
+                      <span class="material-icons">visibility</span>
+                    </button>
+                  }
+                </span>
+                @if (invalid(f[0])) {
+                  <small>{{ f[3] }}</small>
+                }
+              </label>
+            }
+          </div>
+        </section>
+      }
+      @if (error()) {
+        <p class="alert" role="alert">{{ error() }}</p>
+      }
+      <div class="actions">
+        <a class="btn ghost" routerLink="/admin/employeelist">Cancel</a>
+        <button class="btn" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Creating employee' : 'Create employee' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

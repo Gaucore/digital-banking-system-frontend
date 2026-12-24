@@ -7,10 +7,10 @@ import { FormSelect } from '../../../../shared/components/form/form-select/form-
 import { FormField } from '../../../../shared/components/form/form-field/form-field';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonService } from '../../../../core/globals/common.service';
-import { GlobalMessageService } from '../../../../core/globals/global-message.service';
 import { finalize, single } from 'rxjs';
 import { IAccountResponse } from '../../../../core/models/response';
 import { ReactiveFormsModule } from '@angular/forms';
+import { GlobalMessage } from '../../../../core/globals/global-message.';
 
 @Component({
   selector: 'app-deposit',
@@ -22,7 +22,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 export class Deposit implements OnInit {
   private formbuilder = inject(FormBuilder);
   private commonService = inject(CommonService);
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
 
   loading = false;
   accountOptions = signal<{ label: string; value: string }[]>([]);
@@ -56,7 +56,7 @@ export class Deposit implements OnInit {
           );
         },
         error: () => {
-          this.message.error('Unable to load accounts');
+          this.message.Show_error('Unable to load accounts');
         },
       });
   }
@@ -64,7 +64,7 @@ export class Deposit implements OnInit {
   submit() {
     if (this.depositForm.invalid) {
       this.depositForm.markAllAsTouched();
-      this.message.warning('Please fill all required fields');
+      this.message.Show_message('Please fill all required fields');
       return;
     }
 
@@ -75,12 +75,12 @@ export class Deposit implements OnInit {
       .pipe(finalize(() => (this.loading = false)))
       .subscribe({
         next: () => {
-          this.message.success('Amount deposited successfully');
+          this.message.Show_message('Amount deposited successfully');
 
           this.depositForm.reset();
         },
         error: () => {
-          this.message.error('Unable to deposit amount');
+          this.message.Show_error('Unable to deposit amount');
         },
       });
   }

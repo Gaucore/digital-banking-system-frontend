@@ -1,42 +1,44 @@
-import { EmployeeDashboard } from './features/employee-screen/employee-dashboard/employee-dashboard';
 import { Routes } from '@angular/router';
 import { AdminLayout } from './layouts/admin-layout/admin-layout';
-import { Login } from './features/authentication/login/login';
-import { authGuard } from './core/guards/auth.guard';
-import { roleGuard } from './core/guards/role.guard';
 import { EmployeeLayout } from './layouts/employee-layout/employee-layout';
 import { CustomerLayout } from './layouts/customer-layout/customer-layout';
+import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () => import('./features/authentication/login/login').then((m) => m.Login),
   },
+  {
+    path: 'customer/login',
+    loadComponent: () =>
+      import('./features/authentication/customer-login/customer-login').then(
+        (m) => m.CustomerLogin,
+      ),
+  },
 
   {
     path: 'admin',
     component: AdminLayout,
     canActivate: [authGuard, roleGuard],
-    data: {
-      role: 'ADMIN',
-    },
+    data: { role: 'ADMIN' },
     children: [
-      // {
-      //   path: 'dashboard',
-      //   loadComponent: () =>
-      //     import('./features/dashboard/admin/admin-dashboard/admin-dashboard').then(
-      //       (m) => m.AdminDashboard,
-      //     ),
-      // },
-
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full',
+        path: 'employeecreate',
+        loadComponent: () =>
+          import('./features/admin-screen/employee-create/employee-create').then(
+            (m) => m.EmployeeCreate,
+          ),
+      },
+      {
+        path: 'employeelist',
+        loadComponent: () =>
+          import('./features/admin-screen/employee-list/employee-list').then((m) => m.EmployeeList),
       },
     ],
   },
-
   {
     path: 'employee',
     component: EmployeeLayout,
@@ -57,7 +59,6 @@ export const routes: Routes = [
             (m) => m.CustomerList,
           ),
       },
-
       {
         path: 'customers/add',
         loadComponent: () =>
@@ -127,21 +128,14 @@ export const routes: Routes = [
             (m) => m.DisbursedLoans,
           ),
       },
-      {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full',
-      },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },
-
   {
     path: 'customer',
     component: CustomerLayout,
     canActivate: [authGuard, roleGuard],
-    data: {
-      role: 'CUSTOMER',
-    },
+    data: { role: 'CUSTOMER' },
     children: [
       {
         path: 'dashboard',
@@ -166,21 +160,20 @@ export const routes: Routes = [
           import('./features/customer-screen/statement/statement').then((m) => m.Statement),
       },
       {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/customer-screen/profile/profile').then((m) => m.Profile),
+      },
+      {
+        path: 'loans',
+        loadComponent: () => import('./features/customer-screen/loan/loan').then((m) => m.Loan),
+      },
+      {
         path: 'menu',
         loadComponent: () => import('./features/customer-screen/menu/menu').then((m) => m.Menu),
       },
-
-      {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full',
-      },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },
-
-  {
-    path: '',
-    redirectTo: 'login',
-    pathMatch: 'full',
-  },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
 ];

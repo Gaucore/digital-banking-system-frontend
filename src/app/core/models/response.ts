@@ -148,3 +148,14 @@ export interface StatementRow {
   remarks: string | null;
   transactionDate: string;
 }
+
+export interface CustomerProfileResponse {
+  customerCode: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  status: string;
+  username: string;
+}
+

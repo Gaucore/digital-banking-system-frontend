@@ -4,13 +4,13 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { CommonService } from '../../../../core/globals/common.service';
-import { GlobalMessageService } from '../../../../core/globals/global-message.service';
 import { Loan_url } from '../../../../core/globals/global-api';
 
 import { LoanResponse, ApproveLoanRequest } from '../../../../core/models/request';
 
 import { FormField } from '../../../../shared/components/form/form-field/form-field';
 import { PageCard } from '../../../../shared/components/page-card/page-card';
+import { GlobalMessage } from '../../../../core/globals/global-message.';
 
 @Component({
   selector: 'app-approve-loan',
@@ -24,7 +24,7 @@ export class ApproveLoan {
 
   private common = inject(CommonService);
 
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
 
   dialogRef = inject(MatDialogRef<ApproveLoan>);
 
@@ -53,11 +53,11 @@ export class ApproveLoan {
 
     this.common.post<LoanResponse>(Loan_url.approve, body).subscribe({
       next: () => {
-        this.message.success('Loan Approved Successfully');
+        this.message.Show_successmessage('Loan Approved Successfully');
         this.dialogRef.close(true);
       },
       error: () => {
-        this.message.error('Unable to approve loan');
+        this.message.Show_error('Unable to approve loan');
       },
     });
   }

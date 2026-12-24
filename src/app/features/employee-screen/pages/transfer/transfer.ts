@@ -5,11 +5,11 @@ import { FormSelect } from '../../../../shared/components/form/form-select/form-
 import { FormField } from '../../../../shared/components/form/form-field/form-field';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonService } from '../../../../core/globals/common.service';
-import { GlobalMessageService } from '../../../../core/globals/global-message.service';
 import { IAccountResponse } from '../../../../core/models/response';
 import { Account_url_api, Transaction_url_api } from '../../../../core/globals/global-api';
 import { finalize } from 'rxjs';
 import { TransferRequest } from '../../../../core/models/request';
+import { GlobalMessage } from '../../../../core/globals/global-message.';
 
 @Component({
   selector: 'app-transfer',
@@ -20,7 +20,7 @@ import { TransferRequest } from '../../../../core/models/request';
 export class Transfer implements OnInit {
   private formbuilder = inject(FormBuilder);
   private commonService = inject(CommonService);
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
 
   transferForm!: FormGroup;
   accountOptions = signal<{ label: string; value: string }[]>([]);
@@ -55,7 +55,7 @@ export class Transfer implements OnInit {
           );
         },
         error: () => {
-          this.message.error('Unable to load accounts');
+          this.message.Show_error('Unable to load accounts');
         },
       });
   }
@@ -63,7 +63,7 @@ export class Transfer implements OnInit {
   submit() {
     if (this.transferForm.invalid) {
       this.transferForm.markAllAsTouched();
-      this.message.warning('Please fill all required fields');
+      this.message.Show_message('Please fill all required fields');
       return;
     }
 
@@ -78,11 +78,11 @@ export class Transfer implements OnInit {
       .pipe(finalize(() => (this.loading = false)))
       .subscribe({
         next: () => {
-          this.message.success('Amount Transfer successfully');
+          this.message.Show_message('Amount Transfer successfully');
           this.transferForm.reset();
         },
         error: () => {
-          this.message.error('Unable to withdraw amount');
+          this.message.Show_error('Unable to withdraw amount');
         },
       });
   }

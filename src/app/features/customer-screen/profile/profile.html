@@ -1,0 +1,67 @@
+<div class="pf">
+  @if (loading()) {
+    <div class="pf-state" role="status">Loading your profile…</div>
+  } @else if (error()) {
+    <div class="pf-state" role="alert">
+      <span class="material-icons" aria-hidden="true">error_outline</span>
+      <p>{{ error() }}</p>
+      <button type="button" (click)="loadProfile()">Try again</button>
+    </div>
+  } @else if (profile(); as p) {
+    <header class="pf-hero">
+      <div class="pf-avatar">{{ initials(p) }}</div>
+      <div class="pf-who">
+        <h1>{{ p.firstName }} {{ p.lastName }}</h1>
+        <p>
+          <span class="material-icons" aria-hidden="true">badge</span> Customer ID:
+          {{ p.customerCode }}
+        </p>
+      </div>
+      <span class="pf-status" [class.pf-active]="p.status === 'ACTIVE'">
+        <span class="material-icons" aria-hidden="true">{{
+          p.status === 'ACTIVE' ? 'verified' : 'info'
+        }}</span>
+        {{ p.status }}
+      </span>
+    </header>
+
+    <div class="pf-grid">
+      <section class="pf-panel">
+        <h2><span class="material-icons" aria-hidden="true">contacts</span> Contact details</h2>
+        <dl>
+          <div>
+            <span class="material-icons pf-ico" aria-hidden="true">mail</span>
+            <dt>Email</dt>
+            <dd>{{ p.email || 'Not provided' }}</dd>
+          </div>
+          <div>
+            <span class="material-icons pf-ico" aria-hidden="true">smartphone</span>
+            <dt>Mobile number</dt>
+            <dd>{{ p.phone || 'Not provided' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="pf-panel">
+        <h2><span class="material-icons" aria-hidden="true">shield</span> Account access</h2>
+        <dl>
+          <div>
+            <span class="material-icons pf-ico" aria-hidden="true">person</span>
+            <dt>Username</dt>
+            <dd>{{ p.username }}</dd>
+          </div>
+          <div>
+            <span class="material-icons pf-ico" aria-hidden="true">badge</span>
+            <dt>Customer ID</dt>
+            <dd>{{ p.customerCode }}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+
+    <p class="pf-note">
+      <span class="material-icons" aria-hidden="true">storefront</span> To change these details,
+      please visit your branch.
+    </p>
+  }
+</div>

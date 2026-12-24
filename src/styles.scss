@@ -302,3 +302,246 @@ ANIMATION
     min-width: 0;
   }
 }
+
+$primary: #4f46e5;
+$primary-dark: #4338ca;
+$violet: #7c3aed;
+$text: #1f2340;
+$muted: #687087;
+$border: #e8e9f2;
+$font: 'Open Sans', 'Segoe UI', sans-serif;
+
+// ---------- SweetAlert Container ----------
+.swal2-container {
+  z-index: 30000 !important;
+  backdrop-filter: blur(4px);
+  padding: 16px !important;
+}
+
+// ---------- Main Popup ----------
+.swal2-popup.app-popup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 430px);
+  padding: 0 28px 26px !important;
+  border: 1px solid rgba(79, 70, 229, 0.08);
+  border-radius: 22px !important;
+  overflow: hidden;
+  background: #fff;
+  font-family: $font;
+  box-shadow:
+    0 24px 70px rgba(31, 35, 64, 0.16),
+    0 4px 14px rgba(79, 70, 229, 0.08);
+
+  // Gradient top border
+  &::before {
+    content: '';
+    display: block;
+    flex: 0 0 7px;
+    width: calc(100% + 56px);
+    margin: 0 -28px;
+    background: linear-gradient(90deg, $primary, $violet, #a78bfa);
+  }
+
+  // Popup icon
+  .swal2-icon {
+    margin: 26px auto 14px;
+    border-width: 3px;
+    transform: scale(0.9);
+  }
+
+  .swal2-icon.swal2-error {
+    border-color: #fca5a5;
+    color: #ef6464;
+
+    [class^='swal2-x-mark-line'] {
+      background-color: #ef6464;
+    }
+  }
+
+  .swal2-icon.swal2-success {
+    border-color: #86d9b0;
+    color: #16a36a;
+
+    .swal2-success-ring {
+      border-color: rgba(22, 163, 106, 0.25);
+    }
+  }
+
+  .swal2-icon.swal2-info {
+    border-color: #a5a0ff;
+    color: $primary;
+  }
+
+  .swal2-icon.swal2-warning {
+    border-color: #f5cf83;
+    color: #d99a24;
+  }
+
+  // Title
+  .app-popup-title {
+    margin: 0;
+    padding: 0;
+    color: $text;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.3px;
+  }
+
+  // Message
+  .app-popup-text {
+    margin: 10px 0 0;
+    padding: 0 4px;
+    color: $muted;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.65;
+  }
+
+  // Buttons wrapper - existing button design unchanged
+  .swal2-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 20px 0 0;
+    padding: 0;
+  }
+
+  // Validation
+  .swal2-validation-message {
+    border-radius: 10px;
+    background: #fff1f2;
+    color: #be123c;
+    font-size: 13px;
+  }
+
+  // Footer
+  .swal2-footer {
+    margin-top: 16px;
+    border-color: $border;
+    color: $muted;
+    font-size: 12px;
+  }
+}
+
+// ---------- Common Button (UNCHANGED) ----------
+.app-btn {
+  min-width: 112px;
+  min-height: 46px;
+  padding: 0 26px;
+  border-radius: 12px;
+  font-family: $font;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($primary, 0.25);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- Primary Button (UNCHANGED) ----------
+.app-btn-primary {
+  border: 1px solid $primary;
+  background: linear-gradient(135deg, $primary, $violet);
+  color: #fff;
+
+  box-shadow: 0 5px 14px rgba(79, 70, 229, 0.22);
+
+  &:hover {
+    border-color: $primary-dark;
+    background: linear-gradient(135deg, $primary-dark, $violet);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+  }
+}
+
+// ---------- Outline Button (UNCHANGED) ----------
+.app-btn-outline {
+  border: 1px solid $border;
+  background: #fff;
+  color: $text;
+
+  &:hover {
+    border-color: #c7c5f8;
+    background: #f7f7ff;
+  }
+}
+
+// ---------- Mobile ----------
+@media (max-width: 480px) {
+  .swal2-popup.app-popup {
+    width: 100%;
+    padding: 0 20px 24px !important;
+    border-radius: 18px !important;
+
+    &::before {
+      width: calc(100% + 40px);
+      margin: 0 -20px;
+    }
+
+    .swal2-icon {
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    .app-popup-title {
+      font-size: 20px;
+    }
+
+    .app-popup-text {
+      font-size: 12px;
+    }
+
+    .swal2-actions {
+      margin-top: 18px;
+    }
+  }
+
+  .app-btn {
+    min-height: 44px;
+  }
+}
+
+body.loan-popup-open app-customer-layout .tabbar {
+  display: none !important;
+}
+
+.app-layout.app-layout.app-layout {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.app-layout.app-layout > app-sidebar {
+  width: auto;
+  border: 0;
+}
+
+@media (max-width: 991px) {
+  .app-layout.app-layout.app-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-layout.app-layout > app-sidebar {
+    position: absolute;
+    width: 0;
+  }
+}

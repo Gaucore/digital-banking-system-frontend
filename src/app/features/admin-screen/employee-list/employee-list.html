@@ -1,0 +1,65 @@
+<div class="emp">
+  <header>
+    <div>
+      <h1>Employees</h1>
+      <p>Staff across your branches</p>
+    </div>
+    <a class="btn" routerLink="/admin/employeecreate">+ Add employee</a>
+  </header>
+
+  <div class="stats">
+    @for (s of stats(); track s[0]) {
+      <div>
+        <span>{{ s[0] }}</span
+        ><b>{{ s[1] }}</b>
+      </div>
+    }
+  </div>
+
+  <section class="panel">
+    <input
+      type="search"
+      placeholder="Search name, code, branch or role"
+      aria-label="Search employees"
+      (input)="query.set($any($event.target).value)"
+    />
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Role</th>
+          <th>Branch</th>
+          <th>Mobile</th>
+          <th>Joined</th>
+          <th>Salary</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of rows(); track e.id) {
+          <tr>
+            <td class="who">
+              <i>{{ e.fullName.charAt(0) }}</i
+              ><span
+                ><b>{{ e.fullName }}</b
+                ><small>{{ e.employeeCode }}, {{ e.email }}</small></span
+              >
+            </td>
+            <td data-label="Role">{{ e.designation }}</td>
+            <td data-label="Branch">{{ e.branch }}</td>
+            <td data-label="Mobile">{{ e.mobileNumber }}</td>
+            <td data-label="Joined">{{ e.joiningDate | date: 'dd MMM yyyy' }}</td>
+            <td data-label="Salary">₹{{ e.salary | number: '1.0-2' : 'en-US' }}</td>
+            <td data-label="Status">
+              <em [class.off]="e.status !== 'ACTIVE'">{{ e.status }}</em>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7">{{ state() }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

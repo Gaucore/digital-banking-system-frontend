@@ -9,9 +9,9 @@ import { FormSelect } from '../../../shared/components/form/form-select/form-sel
 import { CommonService } from '../../../core/globals/common.service';
 import { Cust_url, Account_url_api } from '../../../core/globals/global-api';
 import { IAccountResponse, ICustomerResponse } from '../../../core/models/response';
-import { GlobalMessageService } from '../../../core/globals/global-message.service';
 import { ColDef } from 'ag-grid-community';
 import { DataTable } from '../../../shared/components/data-table/data-table';
+import { GlobalMessage } from '../../../core/globals/global-message.';
 
 @Component({
   selector: 'app-open-account',
@@ -23,7 +23,7 @@ import { DataTable } from '../../../shared/components/data-table/data-table';
 export class OpenAccount implements OnInit {
   private fb = inject(FormBuilder);
   private commonService = inject(CommonService);
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
 
   openAccountForm!: FormGroup;
 
@@ -109,7 +109,7 @@ export class OpenAccount implements OnInit {
         },
 
         error: () => {
-          this.message.error('Unable to load customers');
+          this.message.Show_error('Unable to load customers');
         },
       });
   }
@@ -126,7 +126,7 @@ export class OpenAccount implements OnInit {
     if (this.openAccountForm.invalid) {
       this.openAccountForm.markAllAsTouched();
 
-      this.message.warning('Please fill all required fields');
+      this.message.Show_message('Please fill all required fields');
 
       return;
     }
@@ -138,7 +138,7 @@ export class OpenAccount implements OnInit {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: () => {
-          this.message.success('Account opened successfully');
+          this.message.Show_message('Account opened successfully');
 
           this.openAccountForm.reset({
             accountType: 'SAVINGS',
@@ -146,7 +146,7 @@ export class OpenAccount implements OnInit {
         },
 
         error: () => {
-          this.message.error('Unable to open account');
+          this.message.Show_error('Unable to open account');
         },
       });
   }

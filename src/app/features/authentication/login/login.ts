@@ -1,44 +1,43 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CommonService } from '../../../core/globals/common.service';
-import { TokenStorageService } from '../../../core/storage/token-storage.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerComponent, NgxSpinnerService } from 'ngx-spinner';
+import { CommonService } from '../../../core/globals/common.service';
+import { TokenStorageService } from '../../../core/storage/token-storage.service';
 import { Login_url } from '../../../core/globals/global-api';
 import { LoginResponse } from '../../../core/models/response';
-import { GlobalMessageService } from '../../../core/globals/global-message.service';
+import { GlobalMessage } from '../../../core/globals/global-message.';
 
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, ReactiveFormsModule, NgxSpinnerComponent],
+  imports: [ReactiveFormsModule, RouterLink, NgxSpinnerComponent],
   templateUrl: './login.html',
   styleUrl: './login.scss',
 })
 export class Login {
   hidePassword = true;
-  loginForm!: FormGroup;
-  selectedRole: 'CUSTOMER' | 'EMPLOYEE' | 'ADMIN' = 'CUSTOMER';
+  loading = false;
+  loginForm: FormGroup;
+  selectedRole: 'EMPLOYEE' | 'ADMIN' = 'EMPLOYEE';
+
+  selectRole(role: 'EMPLOYEE' | 'ADMIN') {
+    this.selectedRole = role;
+  }
 
   constructor(
-    private formbuilder: FormBuilder,
+    fb: FormBuilder,
     private commonService: CommonService,
     private tokenStorage: TokenStorageService,
     private router: Router,
     private toastr: ToastrService,
     private spinner: NgxSpinnerService,
-    private message: GlobalMessageService,
+    private message: GlobalMessage,
   ) {
-    this.loginForm = this.formbuilder.group({
+    this.loginForm = fb.group({
       username: ['', Validators.required],
       password: ['', Validators.required],
-      rememberMe: [false],
     });
-  }
-
-  selectRole(role: 'CUSTOMER' | 'EMPLOYEE' | 'ADMIN') {
-    this.selectedRole = role;
   }
 
   login(): void {
@@ -46,40 +45,25 @@ export class Login {
       this.loginForm.markAllAsTouched();
       return;
     }
-
-    let jsonin = {
-      username: this.loginForm.value.username,
-      password: this.loginForm.value.password,
-    };
-
+    this.loading = true;
     this.spinner.show();
 
-    this.commonService.post<LoginResponse>(Login_url.login, jsonin).subscribe({
+    this.commonService.post<LoginResponse>(Login_url.login, this.loginForm.value).subscribe({
       next: (response) => {
+        this.loading = false;
         this.spinner.hide();
+        if (response.role !== this.selectedRole) {
+          this.toastr.error('This account cannot sign in with the selected role.');
+          return;
+        }
         this.tokenStorage.saveToken(response.token);
         this.tokenStorage.saveRole(response.role);
-        this.message.success('Login Successful');
-
-        switch (response.role) {
-          case 'ADMIN':
-            this.router.navigate(['/admin']);
-            break;
-
-          case 'EMPLOYEE':
-            this.router.navigate(['/employee/dashboard']);
-            break;
-
-          case 'CUSTOMER':
-            this.router.navigate(['/customer']);
-            break;
-
-          default:
-            this.router.navigate(['/']);
-        }
+        this.message.Show_message('Login Successful');
+        const targetRoute =
+        this.router.navigate([response.role === 'ADMIN' ? '/admin/employeecreate' : '/employee/dashboard']);
       },
-
       error: (error) => {
+        this.loading = false;
         this.spinner.hide();
         this.toastr.error(error.error?.message ?? 'Invalid Username or Password');
       },

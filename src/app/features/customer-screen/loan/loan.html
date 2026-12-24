@@ -1,0 +1,194 @@
+<div class="ln">
+  <header class="ln-hero">
+    <div>
+      <p>Total outstanding</p>
+      <h1>{{ outstanding() | currency: 'INR' }}</h1>
+      <p>{{ active().length }} active loan(s)</p>
+    </div>
+    <button type="button" class="ln-btn ln-light" (click)="open('apply')">
+      <span class="material-icons">add_circle</span> Apply for a loan
+    </button>
+  </header>
+
+  <nav class="ln-filters">
+    @for (f of filters; track f) {
+      <button type="button" [class.on]="filter() === f" (click)="filter.set(f)">{{ f }}</button>
+    }
+  </nav>
+
+  @if (loading()) {
+    <p class="ln-empty">Loading your loans…</p>
+  } @else if (loadError()) {
+    <div class="ln-empty">
+      <p>{{ loadError() }}</p>
+      <button type="button" class="ln-btn" (click)="load()">Try again</button>
+    </div>
+  } @else {
+    <div class="ln-grid">
+      @for (l of visible(); track l.loanNumber) {
+        <article class="ln-card">
+          <div class="ln-top">
+            <span class="material-icons ln-ico">account_balance_wallet</span>
+            <div>
+              <h2>{{ l.loanType }} LOAN</h2>
+              <small>{{ l.loanNumber }}</small>
+            </div>
+            <span class="ln-tag" [attr.data-s]="l.status">{{ l.status }}</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Requested</dt>
+              <dd>{{ l.loanAmount | currency: 'INR' }}</dd>
+            </div>
+            <div>
+              <dt>Monthly EMI</dt>
+              <dd>{{ l.emiAmount !== null ? (l.emiAmount | currency: 'INR') : '—' }}</dd>
+            </div>
+            <div>
+              <dt>Interest rate</dt>
+              <dd>{{ l.interestRate !== null ? l.interestRate + '%' : '—' }}</dd>
+            </div>
+            <div>
+              <dt>Tenure</dt>
+              <dd>{{ l.tenureMonths }} months</dd>
+            </div>
+          </dl>
+          @if (l.status === 'DISBURSED' && l.approvedAmount && l.remainingAmount !== null) {
+            <progress
+              [max]="l.approvedAmount"
+              [value]="l.approvedAmount - l.remainingAmount"
+            ></progress>
+            <small>{{ l.remainingAmount | currency: 'INR' }} remaining</small>
+          }
+          @if (l.status === 'REJECTED' && l.remarks) {
+            <small>Reason: {{ l.remarks }}</small>
+          }
+          <div class="ln-actions">
+            @if (l.status === 'DISBURSED') {
+              <button type="button" class="ln-btn" (click)="open('pay', l)">Pay EMI</button>
+              <button type="button" class="ln-btn ln-ghost" (click)="open('close', l)">
+                Pre-close
+              </button>
+            }
+            @if (l.status === 'DISBURSED' || l.status === 'CLOSED') {
+              <button type="button" class="ln-btn ln-ghost" (click)="open('history', l)">
+                History
+              </button>
+            }
+            @if (l.status === 'CLOSED') {
+              <button type="button" class="ln-btn ln-ghost" (click)="open('certificate', l)">
+                Certificate
+              </button>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p class="ln-empty">No loans to show.</p>
+      }
+    </div>
+  }
+
+  <!-- @if (mode()) {
+    <div class="ln-back"> -->
+  @if (mode(); as popup) {
+    <div class="ln-back" (click)="close()">
+      <!-- <section class="ln-sheet" role="dialog" aria-modal="true"> -->
+      <section class="ln-sheet" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <button type="button" class="ln-x" aria-label="Close" (click)="close()">
+          <span class="material-icons">close</span>
+        </button>
+
+        @if (mode() === 'apply') {
+          <h2>Apply for a loan</h2>
+          <form [formGroup]="applyForm" (ngSubmit)="apply()">
+            <label
+              >Loan type
+              <select formControlName="loanType">
+                <option value="" disabled>Select</option>
+                @for (t of types; track t) {
+                  <option [value]="t">{{ t }}</option>
+                }
+              </select>
+            </label>
+            <label
+              >Loan amount (₹, minimum 1,000)
+              <input type="number" inputmode="decimal" formControlName="loanAmount" />
+            </label>
+            <label
+              >Tenure (months)
+              <input type="number" inputmode="numeric" formControlName="tenureMonths" />
+            </label>
+            @if (applyForm.touched && applyForm.invalid) {
+              <p class="ln-err">Choose a type, an amount of at least ₹1,000 and whole months.</p>
+            }
+            <button type="submit" class="ln-btn" [disabled]="busy()">Submit application</button>
+          </form>
+        } @else if (mode() === 'pay' || mode() === 'close') {
+          <h2>{{ mode() === 'pay' ? 'Pay EMI' : 'Pre-close loan' }}</h2>
+          <p class="ln-amount">
+            {{
+              (mode() === 'pay' ? selected()?.emiAmount : selected()?.remainingAmount)
+                | currency: 'INR'
+            }}
+          </p>
+          <p>
+            {{ mode() === 'pay' ? 'EMI' : 'Outstanding balance' }} for {{ selected()?.loanNumber }}
+          </p>
+          <label
+            >Pay from account
+            <input list="ln-accounts" [formControl]="account" placeholder="Account number" />
+          </label>
+          <datalist id="ln-accounts">
+            @for (a of accounts(); track a.accountNumber) {
+              <option [value]="a.accountNumber"></option>
+            }
+          </datalist>
+          @if (account.touched && account.invalid) {
+            <p class="ln-err">Enter an account number.</p>
+          }
+          <button type="button" class="ln-btn" [disabled]="busy()" (click)="confirmPayment()">
+            {{
+              busy() ? 'Processing…' : mode() === 'pay' ? 'Confirm payment' : 'Confirm pre-closure'
+            }}
+          </button>
+        } @else if (mode() === 'history') {
+          <h2>Repayment history</h2>
+          @if (history(); as rows) {
+            @for (r of rows; track r.installmentNumber) {
+              <div class="ln-row">
+                <span>#{{ r.installmentNumber }} · {{ r.paymentDate | date: 'dd MMM yyyy' }}</span>
+                <b>{{ r.amount | currency: 'INR' }}</b>
+              </div>
+            } @empty {
+              <p>No payments yet.</p>
+            }
+          } @else {
+            <p>Loading…</p>
+          }
+        } @else {
+          <h2>Loan closure certificate</h2>
+          @if (certificate(); as c) {
+            <p>{{ c.certificateMessage }}</p>
+            <div class="ln-row">
+              <span>Customer</span><b>{{ c.customerName }} ({{ c.customerCode }})</b>
+            </div>
+            <div class="ln-row">
+              <span>Loan number</span><b>{{ c.loanNumber }}</b>
+            </div>
+            <div class="ln-row">
+              <span>Approved amount</span><b>{{ c.approvedAmount | currency: 'INR' }}</b>
+            </div>
+            <div class="ln-row">
+              <span>Total paid</span><b>{{ c.totalPaidAmount | currency: 'INR' }}</b>
+            </div>
+            <div class="ln-row">
+              <span>Closed on</span><b>{{ c.closedAt | date: 'dd MMM yyyy' }}</b>
+            </div>
+          } @else {
+            <p>Loading…</p>
+          }
+        }
+      </section>
+    </div>
+  }
+</div>

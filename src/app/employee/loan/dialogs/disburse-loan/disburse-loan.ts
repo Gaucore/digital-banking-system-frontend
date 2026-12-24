@@ -4,13 +4,13 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { CommonService } from '../../../../core/globals/common.service';
-import { GlobalMessageService } from '../../../../core/globals/global-message.service';
 import { Loan_url } from '../../../../core/globals/global-api';
 
 import { LoanResponse, DisburseLoanRequest } from '../../../../core/models/request';
 
 import { FormField } from '../../../../shared/components/form/form-field/form-field';
 import { PageCard } from '../../../../shared/components/page-card/page-card';
+import { GlobalMessage } from '../../../../core/globals/global-message.';
 
 @Component({
   selector: 'app-disburse-loan',
@@ -22,7 +22,7 @@ import { PageCard } from '../../../../shared/components/page-card/page-card';
 export class DisburseLoan {
   private fb = inject(FormBuilder);
   private common = inject(CommonService);
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
   dialogRef = inject(MatDialogRef<DisburseLoan>);
 
   form: FormGroup;
@@ -52,11 +52,11 @@ export class DisburseLoan {
 
     this.common.post<LoanResponse>(Loan_url.disburse, body).subscribe({
       next: () => {
-        this.message.success('Loan Disbursed Successfully');
+        this.message.Show_message('Loan Disbursed Successfully');
         this.dialogRef.close(true);
       },
       error: () => {
-        this.message.error('Unable to disburse loan');
+        this.message.Show_error('Unable to disburse loan');
       },
     });
   }

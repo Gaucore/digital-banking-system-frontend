@@ -34,7 +34,7 @@ export const CUSTOMER_MENU: SidebarMenu[] = [
   {
     title: 'Loan',
     icon: 'request_quote',
-    route: '/customer/loan',
+    route: '/customer/loans',
   },
 
   {

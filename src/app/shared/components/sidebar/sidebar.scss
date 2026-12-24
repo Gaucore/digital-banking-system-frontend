@@ -300,3 +300,16 @@
     height: 50px;
   }
 }
+
+@media (min-width: 992px) {
+  .sidebar {
+    transition:
+      width 0.25s,
+      visibility 0.25s;
+  }
+  .sidebar.collapsed {
+    width: 0;
+    border: 0;
+    visibility: hidden;
+  }
+}

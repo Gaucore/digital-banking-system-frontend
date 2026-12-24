@@ -7,14 +7,17 @@ const Customer_url = `${API_URL}/customers`;
 const Account_url = `${API_URL}/accounts`;
 const Transaction_url = `${API_URL}/transactions`;
 const Employee_url = `${API_URL}/employees`;
-const Statement_url = `${API_URL}/customer/statements`; // "customer", as in StatementController
-const beneficiaries_url = `${API_URL}/customer/beneficiaries`; // "customer", as in StatementController
+const Statement_url = `${API_URL}/customer/statements`;
+const beneficiaries_url = `${API_URL}/customer/beneficiaries`;
+const CustomerLoan_base = `${API_URL}/customer/loans`;
 
 export const Login_url = {
   login: `${Auth_url}/login`,
 };
 export const Employees_url = {
   profile: `${Employee_url}/profile`,
+  list: `${Employee_url}`,
+  create: `${Employee_url}`,
 };
 
 export const Cust_url = {
@@ -56,4 +59,15 @@ export const Statement_url_api = {
   monthly: `${Statement_url}/monthly`,
   pdf: `${Statement_url}/pdf`,
   excel: `${Statement_url}/excel`,
+};
+
+export const CustomerLoan_url = {
+  list: CustomerLoan_base,
+  apply: `${CustomerLoan_base}/apply`,
+  payEmi: `${CustomerLoan_base}/pay-emi`,
+  preClose: `${CustomerLoan_base}/pre-close`,
+  repayments: (loanNumber: string) =>
+    `${CustomerLoan_base}/${encodeURIComponent(loanNumber)}/repayments`,
+  certificate: (loanNumber: string) =>
+    `${CustomerLoan_base}/${encodeURIComponent(loanNumber)}/closure-certificate`,
 };

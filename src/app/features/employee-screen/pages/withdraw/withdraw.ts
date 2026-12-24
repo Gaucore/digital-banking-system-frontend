@@ -11,8 +11,8 @@ import { CommonService } from '../../../../core/globals/common.service';
 import { Account_url_api, Transaction_url_api } from '../../../../core/globals/global-api';
 
 import { IAccountResponse } from '../../../../core/models/response';
+import { GlobalMessage } from '../../../../core/globals/global-message.';
 
-import { GlobalMessageService } from '../../../../core/globals/global-message.service';
 
 @Component({
   selector: 'app-withdraw',
@@ -24,7 +24,7 @@ import { GlobalMessageService } from '../../../../core/globals/global-message.se
 export class Withdraw implements OnInit {
   private fb = inject(FormBuilder);
   private commonService = inject(CommonService);
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
 
   loading = signal(false);
 
@@ -58,7 +58,7 @@ export class Withdraw implements OnInit {
           );
         },
         error: () => {
-          this.message.error('Unable to load accounts');
+          this.message.Show_error('Unable to load accounts');
         },
       });
   }
@@ -66,7 +66,7 @@ export class Withdraw implements OnInit {
   submit() {
     if (this.withdrawForm.invalid) {
       this.withdrawForm.markAllAsTouched();
-      this.message.warning('Please fill all required fields');
+      this.message.Show_message('Please fill all required fields');
       return;
     }
 
@@ -77,11 +77,11 @@ export class Withdraw implements OnInit {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: () => {
-          this.message.success('Amount withdrawn successfully');
+          this.message.Show_message('Amount withdrawn successfully');
           this.withdrawForm.reset();
         },
         error: () => {
-          this.message.error('Unable to withdraw amount');
+          this.message.Show_error('Unable to withdraw amount');
         },
       });
   }

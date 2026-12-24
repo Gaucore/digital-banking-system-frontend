@@ -1,11 +1,11 @@
 import { SidebarMenu } from './models/sidebar-menu';
 
 export const MENU: SidebarMenu[] = [
-  {
-    title: 'Dashboard',
-    icon: 'dashboard',
-    route: '/dashboard',
-  },
+  // {
+  //   title: 'Dashboard',
+  //   icon: 'dashboard',
+  //   route: '/dashboard',
+  // },
   {
     title: 'Employees',
     icon: 'badge',
@@ -14,12 +14,12 @@ export const MENU: SidebarMenu[] = [
       {
         title: 'Add Employee',
         icon: 'person_add',
-        route: '/employee/add',
+        route: '/admin/employeecreate',
       },
       {
         title: 'Employee List',
         icon: 'list',
-        route: '/employee/list',
+        route: '/admin/employeelist',
       },
     ],
   },

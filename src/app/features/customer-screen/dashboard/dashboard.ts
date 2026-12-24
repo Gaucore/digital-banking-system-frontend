@@ -44,7 +44,7 @@ export class CustomerDashboard implements OnInit {
     { label: 'Transfer', icon: 'swap_horiz', route: '/customer/transfer' },
     { label: 'Accounts', icon: 'account_balance', route: '/customer/accounts' },
     { label: 'Deposits', icon: 'savings', route: '/customer/fd' },
-    { label: 'Loan', icon: 'request_quote', route: '/customer/loan' },
+    { label: 'Loan', icon: 'request_quote', route: '/customer/loans' },
   ];
 
   ngOnInit() {

@@ -4,13 +4,13 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 import { CommonService } from '../../../../core/globals/common.service';
-import { GlobalMessageService } from '../../../../core/globals/global-message.service';
 import { Loan_url } from '../../../../core/globals/global-api';
 
 import { LoanResponse } from '../../../../core/models/request';
 
 import { FormField } from '../../../../shared/components/form/form-field/form-field';
 import { PageCard } from '../../../../shared/components/page-card/page-card';
+import { GlobalMessage } from '../../../../core/globals/global-message.';
 
 @Component({
   selector: 'app-reject-loan',
@@ -22,7 +22,7 @@ import { PageCard } from '../../../../shared/components/page-card/page-card';
 export class RejectLoan {
   private fb = inject(FormBuilder);
   private common = inject(CommonService);
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
 
   dialogRef = inject(MatDialogRef<RejectLoan>);
 
@@ -46,11 +46,11 @@ export class RejectLoan {
 
     this.common.post(Loan_url.reject, this.form.getRawValue()).subscribe({
       next: () => {
-        this.message.success('Loan Rejected Successfully');
+        this.message.Show_message('Loan Rejected Successfully');
         this.dialogRef.close(true);
       },
       error: () => {
-        this.message.error('Unable to reject loan');
+        this.message.Show_error('Unable to reject loan');
       },
     });
   }

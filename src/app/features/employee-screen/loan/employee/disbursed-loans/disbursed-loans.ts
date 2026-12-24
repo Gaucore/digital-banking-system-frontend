@@ -9,10 +9,10 @@ import { PageHeader } from '../../../../../shared/components/page-header/page-he
 import { PageCard } from '../../../../../shared/components/page-card/page-card';
 import { LoanActionRenderer } from '../../../../../shared/components/ag-grid/loan-action-renderer/loan-action-renderer';
 import { CommonService } from '../../../../../core/globals/common.service';
-import { GlobalMessageService } from '../../../../../core/globals/global-message.service';
 import { LoanResponse } from '../../../../../core/models/request';
 import { Loan_url } from '../../../../../core/globals/global-api';
 import { CloseLoan } from '../../../../../employee/loan/dialogs/close-loan/close-loan';
+import { GlobalMessage } from '../../../../../core/globals/global-message.';
 
 
 @Component({
@@ -27,7 +27,7 @@ export class DisbursedLoans {
   private common = inject(CommonService);
   private router = inject(Router);
   private dialog = inject(MatDialog);
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
 
   loading = signal(false);
 
@@ -151,7 +151,7 @@ export class DisbursedLoans {
         console.warn('Disbursed Loan API not available.');
         this.loans.set(this.dummyLoans);
         this.loading.set(false);
-        this.message.error('Backend unavailable. Showing dummy data.');
+        this.message.Show_error('Backend unavailable. Showing dummy data.');
       },
     });
   }

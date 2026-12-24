@@ -1,59 +1,19 @@
-<div class="login-page">
-  <!-- Floating Background -->
-  <div class="bg-shape bg-1"></div>
-  <div class="bg-shape bg-2"></div>
-  <div class="bg-shape bg-3"></div>
+<ngx-spinner></ngx-spinner>
+<main class="auth">
+  <div class="auth-shell">
+    <header class="auth-info">
+      <div class="auth-logo"><span class="material-icons">account_balance</span></div>
+      <p>Digital Banking</p>
+      <h1>Staff Banking Portal</h1>
+      <p class="auth-small">Head Office: your branch address, city</p>
+      <p class="auth-small">Support: your phone number | your email</p>
+    </header>
 
-  <!-- LEFT PANEL -->
-  <section class="left-panel">
-    <div class="left-overlay"></div>
+    <section class="auth-box">
+      <h2>Welcome Back 👋</h2>
+      <p class="sub">Sign in to your staff account</p>
 
-    <div class="branding">
-      <div class="logo-box">
-        <span class="material-icons bank-icon"> account_balance </span>
-      </div>
-
-      <h1>Digital Banking</h1>
-
-      <p>Secure • Simple • Smart</p>
-
-      <div class="illustration">
-        <img src="assets/images/bank-illustration.png" alt="Bank Illustration" />
-      </div>
-    </div>
-  </section>
-
-  <!-- RIGHT PANEL -->
-  <section class="right-panel">
-    <div class="login-card">
-      <!-- Decoration -->
-      <div class="card-circle circle-1"></div>
-      <div class="card-circle circle-2"></div>
-
-      <div class="login-header">
-        <h2>Welcome Back 👋</h2>
-        <p>Please login to continue</p>
-      </div>
-
-      <!-- Tabs -->
-      <div class="role-tabs">
-        <div
-          class="tab-indicator"
-          [ngClass]="{
-            customer: selectedRole === 'CUSTOMER',
-            employee: selectedRole === 'EMPLOYEE',
-            admin: selectedRole === 'ADMIN',
-          }"
-        ></div>
-
-        <button
-          type="button"
-          [class.active]="selectedRole === 'CUSTOMER'"
-          (click)="selectRole('CUSTOMER')"
-        >
-          Customer
-        </button>
-
+      <div class="tabs">
         <button
           type="button"
           [class.active]="selectedRole === 'EMPLOYEE'"
@@ -61,7 +21,6 @@
         >
           Employee
         </button>
-
         <button
           type="button"
           [class.active]="selectedRole === 'ADMIN'"
@@ -72,48 +31,57 @@
       </div>
 
       <form [formGroup]="loginForm" (ngSubmit)="login()">
-        <!-- Username -->
-
-        <div class="input-group">
-          <span class="material-icons"> person </span>
-
-          <input type="text" placeholder="Username" formControlName="username" />
-        </div>
-
-        <!-- Password -->
-
-        <div class="input-group">
-          <span class="material-icons"> lock </span>
-
+        <label for="username">Username</label>
+        <div class="field">
+          <span class="material-icons">person</span>
           <input
-            [type]="hidePassword ? 'password' : 'text'"
-            placeholder="Password"
-            formControlName="password"
+            id="username"
+            formControlName="username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
           />
+        </div>
+        @if (loginForm.controls['username'].touched && loginForm.controls['username'].invalid) {
+          <small class="error">Enter your username.</small>
+        }
 
-          <button class="eye-btn" type="button" (click)="hidePassword = !hidePassword">
-            <span class="material-icons">
-              {{ hidePassword ? 'visibility' : 'visibility_off' }}
-            </span>
+        <label for="password">Password</label>
+        <div class="field">
+          <span class="material-icons">lock</span>
+          <input
+            id="password"
+            formControlName="password"
+            autocomplete="current-password"
+            [type]="hidePassword ? 'password' : 'text'"
+          />
+          <button
+            type="button"
+            aria-label="Show or hide password"
+            (click)="hidePassword = !hidePassword"
+          >
+            <span class="material-icons">{{ hidePassword ? 'visibility' : 'visibility_off' }}</span>
           </button>
         </div>
+        @if (loginForm.controls['password'].touched && loginForm.controls['password'].invalid) {
+          <small class="error">Enter your password.</small>
+        }
 
-        <button class="login-btn" type="submit">
-          <span class="material-icons"> arrow_forward </span>
-
-          Login
+        <button class="submit" type="submit" [disabled]="loading">
+          {{ loading ? 'Signing in…' : 'Sign in' }}
         </button>
       </form>
 
-      <div class="divider">
-        <span>OR</span>
+      <div class="note">
+        <span class="material-icons">verified_user</span>
+        <span>Authorised use only. Sign out when you leave your desk.</span>
       </div>
+    </section>
 
-      <div class="secure">
-        <span class="material-icons"> lock </span>
-
-        Secure Banking Portal
-      </div>
-    </div>
-  </section>
-</div>
+    <aside class="auth-cta">
+      <h3>Are you a customer?</h3>
+      <p>Check balances and download statements from NetBanking.</p>
+      <a class="auth-cta-btn" routerLink="/customer/login">Customer Sign In</a>
+    </aside>
+  </div>
+</main>

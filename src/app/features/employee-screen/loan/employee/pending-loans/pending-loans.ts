@@ -9,11 +9,11 @@ import { PageHeader } from '../../../../../shared/components/page-header/page-he
 import { PageCard } from '../../../../../shared/components/page-card/page-card';
 import { LoanActionRenderer } from '../../../../../shared/components/ag-grid/loan-action-renderer/loan-action-renderer';
 import { CommonService } from '../../../../../core/globals/common.service';
-import { GlobalMessageService } from '../../../../../core/globals/global-message.service';
 import { LoanResponse } from '../../../../../core/models/request';
 import { Loan_url } from '../../../../../core/globals/global-api';
 import { ApproveLoan } from '../../../../../employee/loan/dialogs/approve-loan/approve-loan';
 import { RejectLoan } from '../../../../../employee/loan/dialogs/reject-loan/reject-loan';
+import { GlobalMessage } from '../../../../../core/globals/global-message.';
 
 
 
@@ -29,7 +29,7 @@ export class PendingLoans {
   private common = inject(CommonService);
   private router = inject(Router);
   private dialog = inject(MatDialog);
-  private message = inject(GlobalMessageService);
+  private message = inject(GlobalMessage);
 
   loading = signal(false);
 
@@ -100,7 +100,7 @@ export class PendingLoans {
       },
       error: () => {
         this.loading.set(false);
-        this.message.error('Unable to load pending loans');
+        this.message.Show_error('Unable to load pending loans');
       },
     });
   }
