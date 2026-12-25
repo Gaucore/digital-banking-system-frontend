@@ -2,11 +2,8 @@ import { ControlValueAccessor } from '@angular/forms';
 
 export abstract class BaseControlValueAccessor<T> implements ControlValueAccessor {
   value: T | null = null;
-
   disabled = false;
-
   protected onChange: (value: T) => void = () => {};
-
   protected onTouched: () => void = () => {};
 
   writeValue(value: T): void {

@@ -1,23 +1,42 @@
 <div class="v2">
   @if (employee(); as e) {
     <header class="hero">
-      <span class="face">{{ e.firstName?.charAt(0) }}{{ e.lastName?.charAt(0) }}</span>
-      <div><h1>{{ e.fullName }}</h1><p>{{ e.designation }}, {{ e.branch }}</p><p>{{ e.employeeCode }}</p></div>
+      <span class="face">{{ e.firstName.charAt(0) }}{{ e.lastName.charAt(0) }}</span>
+      <div>
+        <h1>{{ e.fullName }}</h1>
+        <p>{{ e.designation }}, {{ e.branch }}</p>
+        <p>{{ e.employeeCode }}</p>
+      </div>
     </header>
     <div class="two">
       <section class="panel">
         <h2>Employment</h2>
         <dl>
-          <div><dt>Joining date</dt><dd>{{ e.joiningDate | date: 'dd MMM yyyy' }}</dd></div>
-          <div><dt>Salary</dt><dd>₹{{ e.salary }}</dd></div>
+          <div>
+            <dt>Joining date</dt>
+            <dd>{{ e.joiningDate | date: 'dd MMM yyyy' }}</dd>
+          </div>
+          <div>
+            <dt>Salary</dt>
+            <dd>₹{{ e.salary }}</dd>
+          </div>
         </dl>
       </section>
       @for (g of groups(); track g.title) {
         <section class="panel">
           <h2>{{ g.title }}</h2>
-          <dl>@for (r of g.rows; track r[0]) { <div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div> }</dl>
+          <dl>
+            @for (r of g.rows; track r[0]) {
+              <div>
+                <dt>{{ r[0] }}</dt>
+                <dd>{{ r[1] }}</dd>
+              </div>
+            }
+          </dl>
         </section>
       }
     </div>
-  } @else { <p>{{ state() }}</p> }
+  } @else {
+    <p>{{ state() }}</p>
+  }
 </div>

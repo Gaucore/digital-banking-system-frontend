@@ -1,5 +1,10 @@
 <div class="v2">
-  <header class="hero"><div><h1>Open account</h1><p>Create a bank account for a customer</p></div></header>
+  <header class="hero">
+    <div>
+      <h1>Open account</h1>
+      <p>Create a bank account for a customer</p>
+    </div>
+  </header>
   <div class="split">
     <aside class="pass">
       <span>Digital Banking</span>
@@ -10,10 +15,15 @@
     </aside>
     <section class="panel">
       <form [formGroup]="form" (ngSubmit)="submit()">
-        <label class="wide">Customer
+        <label class="wide"
+          >Customer
           <select formControlName="customerCode">
             <option value="">Select a customer</option>
-            @for (c of customers(); track c.customerCode) { <option [value]="c.customerCode">{{ c.customerCode }}, {{ c.firstName }} {{ c.lastName }}</option> }
+            @for (c of customers(); track c.customerCode) {
+              <option [value]="c.customerCode">
+                {{ c.customerCode }}, {{ c.firstName }} {{ c.lastName }}
+              </option>
+            }
           </select>
         </label>
         <div class="choice wide">
@@ -22,7 +32,9 @@
         </div>
         <div class="acts">
           <button type="button" class="go soft" (click)="form.reset()">Reset</button>
-          <button type="submit" class="go" [disabled]="saving()">{{ saving() ? 'Opening' : 'Open account' }}</button>
+          <button type="submit" class="go" [disabled]="saving()">
+            {{ saving() ? 'Opening' : 'Open account' }}
+          </button>
         </div>
       </form>
     </section>
@@ -31,11 +43,23 @@
   <h2 style="margin-top: 22px">Accounts</h2>
   @for (a of accounts(); track a.accountNumber) {
     <article class="item">
-      <div class="who"><i>{{ a.customerName?.charAt(0) }}</i><span><b>{{ a.customerName }}</b><small>{{ a.customerCode }}</small></span></div>
-      <div>{{ a.accountNumber }}<small>{{ a.accountType }}</small></div>
-      <div><small>Balance</small><b>₹{{ a.balance }}</b></div>
-      <div><small>Opened</small>{{ a.createdAt?.toString()?.slice(0, 10) }}</div>
+      <div class="who">
+        <i>{{ a.customerName.charAt(0) }}</i
+        ><span
+          ><b>{{ a.customerName }}</b
+          ><small>{{ a.customerCode }}</small></span
+        >
+      </div>
+      <div>
+        {{ a.accountNumber }}<small>{{ a.accountType }}</small>
+      </div>
+      <div>
+        <small>Balance</small><b>₹{{ a.balance }}</b>
+      </div>
+      <div><small>Opened</small>{{ a.createdAt.toString().slice(0, 10) }}</div>
       <span class="tag">{{ a.status }}</span>
     </article>
-  } @empty { <p>No accounts to show.</p> }
+  } @empty {
+    <p>No accounts to show.</p>
+  }
 </div>
