@@ -101,33 +101,13 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'loans/dashboard',
+        path: 'loans',
         loadComponent: () =>
-          import('./features/employee-screen/loan/employee/loan_dashboard/loan_dashboard').then(
-            (m) => m.LoanDashboard,
+          import('./features/employee-screen/loan/loan-center/loan-center').then(
+            (m) => m.LoanCenter,
           ),
       },
-      {
-        path: 'loans/pending',
-        loadComponent: () =>
-          import('./features/employee-screen/loan/employee/pending-loans/pending-loans').then(
-            (m) => m.PendingLoans,
-          ),
-      },
-      {
-        path: 'loans/approved',
-        loadComponent: () =>
-          import('./features/employee-screen/loan/employee/approved-loans/approved-loans').then(
-            (m) => m.ApprovedLoans,
-          ),
-      },
-      {
-        path: 'loans/disbursed',
-        loadComponent: () =>
-          import('./features/employee-screen/loan/employee/disbursed-loans/disbursed-loans').then(
-            (m) => m.DisbursedLoans,
-          ),
-      },
+      
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },

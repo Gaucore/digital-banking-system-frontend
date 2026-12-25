@@ -1,88 +1,69 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { finalize } from 'rxjs';
-
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { PageCard } from '../../../../shared/components/page-card/page-card';
-import { FormSelect } from '../../../../shared/components/form/form-select/form-select';
-import { FormField } from '../../../../shared/components/form/form-field/form-field';
-
+import { FormControl, FormGroup, ReactiveFormsModule, Validators as V } from '@angular/forms';
 import { CommonService } from '../../../../core/globals/common.service';
 import { Account_url_api, Transaction_url_api } from '../../../../core/globals/global-api';
-
-import { IAccountResponse } from '../../../../core/models/response';
 import { GlobalMessage } from '../../../../core/globals/global-message.';
-
+import { IAccountResponse } from '../../../../core/models/response';
 
 @Component({
   selector: 'app-withdraw',
-  standalone: true,
-  imports: [ReactiveFormsModule, PageHeader, PageCard, FormSelect, FormField],
+  imports: [ReactiveFormsModule],
   templateUrl: './withdraw.html',
   styleUrl: './withdraw.scss',
 })
 export class Withdraw implements OnInit {
-  private fb = inject(FormBuilder);
-  private commonService = inject(CommonService);
+  private api = inject(CommonService);
   private message = inject(GlobalMessage);
+  accounts = signal<IAccountResponse[]>([]);
+  saving = signal(false);
+  quick = [500, 1000, 5000, 10000];
 
-  loading = signal(false);
+  form = new FormGroup({
+    accountNumber: new FormControl('', { nonNullable: true, validators: V.required }),
+    amount: new FormControl<number | null>(null, [V.required, V.min(1)]),
+    remarks: new FormControl('', { nonNullable: true, validators: [V.required, V.maxLength(200)] }),
+  });
 
-  accountOptions = signal<{ label: string; value: string }[]>([]);
+  ngOnInit() {
+    this.load();
+  }
 
-  withdrawForm!: FormGroup;
-
-  ngOnInit(): void {
-    this.withdrawForm = this.fb.group({
-      accountNumber: ['', Validators.required],
-      amount: [null, [Validators.required, Validators.min(1)]],
-      remarks: ['', [Validators.required, Validators.maxLength(200)]],
+  load() {
+    this.api.get<IAccountResponse[]>(Account_url_api.listAccount).subscribe({
+      next: (r) => this.accounts.set(r),
+      error: () => this.message.Show_error('Unable to load accounts'),
     });
-
-    this.getAccounts();
   }
 
-  getAccounts() {
-    this.loading.set(true);
-
-    this.commonService
-      .get<IAccountResponse[]>(Account_url_api.listAccount)
-      .pipe(finalize(() => this.loading.set(false)))
-      .subscribe({
-        next: (res) => {
-          this.accountOptions.set(
-            res.map((account) => ({
-              label: `${account.accountNumber} - ${account.customerName}`,
-              value: account.accountNumber,
-            })),
-          );
-        },
-        error: () => {
-          this.message.Show_error('Unable to load accounts');
-        },
-      });
+  account() {
+    return this.accounts().find((a) => a.accountNumber === this.form.value.accountNumber);
   }
+
+  after() {
+    return Number(this.account()?.balance ?? 0) - Number(this.form.value.amount ?? 0);
+  }
+
+  short() {
+    return !!this.account() && this.after() < 0;
+  }
+
+  inr = (v: unknown) => '₹' + Number(v ?? 0).toLocaleString('en-IN');
 
   submit() {
-    if (this.withdrawForm.invalid) {
-      this.withdrawForm.markAllAsTouched();
-      this.message.Show_message('Please fill all required fields');
-      return;
-    }
-
-    this.loading.set(true);
-
-    this.commonService
-      .post(Transaction_url_api.withdraw, this.withdrawForm.getRawValue())
-      .pipe(finalize(() => this.loading.set(false)))
-      .subscribe({
-        next: () => {
-          this.message.Show_message('Amount withdrawn successfully');
-          this.withdrawForm.reset();
-        },
-        error: () => {
-          this.message.Show_error('Unable to withdraw amount');
-        },
-      });
+    this.form.markAllAsTouched();
+    if (this.form.invalid || this.short() || this.saving()) return;
+    this.saving.set(true);
+    this.api.post(Transaction_url_api.withdraw, this.form.getRawValue()).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.form.reset();
+        this.load();
+        this.message.Show_message('Amount withdrawn successfully');
+      },
+      error: (e) => {
+        this.saving.set(false);
+        this.message.Show_error(e.error?.message ?? 'Withdrawal not confirmed. Check the account balance before retrying.');
+      },
+    });
   }
 }

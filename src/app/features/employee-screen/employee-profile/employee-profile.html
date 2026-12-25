@@ -1,140 +1,23 @@
-<!-- <h1>TEST</h1>
-
-<p>{{ employee.fullName }}</p>
-
-<pre>{{ employee | json }}</pre> -->
-<app-page-card>
-  <app-page-header title="My Profile" subtitle="Employee Information"> </app-page-header>
-  <!-- {{ employee | json }} -->
-  <!-- Profile Header -->
-  <div class="profile-header">
-    <div class="profile-avatar">
-      <img src="assets/images/user.png" alt="Employee" />
+<div class="v2">
+  @if (employee(); as e) {
+    <header class="hero">
+      <span class="face">{{ e.firstName?.charAt(0) }}{{ e.lastName?.charAt(0) }}</span>
+      <div><h1>{{ e.fullName }}</h1><p>{{ e.designation }}, {{ e.branch }}</p><p>{{ e.employeeCode }}</p></div>
+    </header>
+    <div class="two">
+      <section class="panel">
+        <h2>Employment</h2>
+        <dl>
+          <div><dt>Joining date</dt><dd>{{ e.joiningDate | date: 'dd MMM yyyy' }}</dd></div>
+          <div><dt>Salary</dt><dd>₹{{ e.salary }}</dd></div>
+        </dl>
+      </section>
+      @for (g of groups(); track g.title) {
+        <section class="panel">
+          <h2>{{ g.title }}</h2>
+          <dl>@for (r of g.rows; track r[0]) { <div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div> }</dl>
+        </section>
+      }
     </div>
-
-    <div class="profile-content">
-      <h2>{{ employee.fullName }}</h2>
-
-      <div class="profile-badges">
-        <span class="badge primary">
-          {{ employee.employeeCode }}
-        </span>
-
-        <span class="badge success">
-          {{ employee.status }}
-        </span>
-
-        <span class="badge dark">
-          {{ employee.role }}
-        </span>
-      </div>
-
-      <p>{{ employee.designation }} • {{ employee.branch }}</p>
-    </div>
-  </div>
-
-  <div class="row mt-4">
-    <!-- Personal -->
-    <div class="col-lg-6 mb-4">
-      <div class="profile-card">
-        <div class="card-title">
-          <span class="material-icons">person</span>
-          Personal Information
-        </div>
-
-        <div class="info-row">
-          <label>First Name</label>
-          <span>{{ employee.firstName }}</span>
-        </div>
-
-        <div class="info-row">
-          <label>Last Name</label>
-          <span>{{ employee.lastName }}</span>
-        </div>
-
-        <div class="info-row">
-          <label>Email</label>
-          <span>{{ employee.email }}</span>
-        </div>
-
-        <div class="info-row">
-          <label>Mobile</label>
-          <span>{{ employee.mobileNumber }}</span>
-        </div>
-
-        <div class="info-row">
-          <label>Address</label>
-          <span>{{ employee.address }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Employment -->
-    <div class="col-lg-6 mb-4">
-      <div class="profile-card">
-        <div class="card-title">
-          <span class="material-icons">badge</span>
-          Employment Details
-        </div>
-
-        <div class="info-row">
-          <label>Employee Code</label>
-          <span>{{ employee.employeeCode }}</span>
-        </div>
-
-        <div class="info-row">
-          <label>Designation</label>
-          <span>{{ employee.designation }}</span>
-        </div>
-
-        <div class="info-row">
-          <label>Branch</label>
-          <span>{{ employee.branch }}</span>
-        </div>
-
-        <div class="info-row">
-          <label>Joining Date</label>
-          <span>{{ employee.joiningDate }}</span>
-        </div>
-
-        <div class="info-row">
-          <label>Salary</label>
-          <span>₹ {{ employee.salary }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Account -->
-    <div class="col-12">
-      <div class="profile-card">
-        <div class="card-title">
-          <span class="material-icons">security</span>
-          Account Information
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4">
-            <div class="info-row">
-              <label>Username</label>
-              <span>{{ employee.username }}</span>
-            </div>
-          </div>
-
-          <div class="col-lg-4">
-            <div class="info-row">
-              <label>Role</label>
-              <span>{{ employee.role }}</span>
-            </div>
-          </div>
-
-          <div class="col-lg-4">
-            <div class="info-row">
-              <label>Status</label>
-              <span>{{ employee.status }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</app-page-card>
+  } @else { <p>{{ state() }}</p> }
+</div>

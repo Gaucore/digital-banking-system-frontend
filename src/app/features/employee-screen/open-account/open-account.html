@@ -1,54 +1,41 @@
-<app-page-header title="Open Account" subtitle="Create Bank Account"> </app-page-header>
-
-<app-page-card>
-  <form [formGroup]="openAccountForm" (ngSubmit)="submit()">
-    <div class="row align-items-end">
-      <!-- Customer -->
-      <div class="col-lg-3 mb-3">
-        <app-form-select
-          label="Customer"
-          formControlName="customerCode"
-          [options]="customerOptions()"
-        >
-        </app-form-select>
-      </div>
-
-      <!-- Account Type -->
-      <div class="col-lg-2 mb-3">
-        <app-form-select
-          label="Account Type"
-          formControlName="accountType"
-          [options]="accountTypeOptions"
-        >
-        </app-form-select>
-      </div>
-
-      <!-- Buttons -->
-      <div class="col-lg-4 mb-3">
-        <div class="button-group">
-          <button
-            type="button"
-            class="btn btn-outline-secondary"
-            (click)="openAccountForm.reset({ accountType: 'SAVINGS' })"
-          >
-            Reset
-          </button>
-
-          <button type="submit" class="btn btn-primary-custom">Open Account</button>
+<div class="v2">
+  <header class="hero"><div><h1>Open account</h1><p>Create a bank account for a customer</p></div></header>
+  <div class="split">
+    <aside class="pass">
+      <span>Digital Banking</span>
+      <b>{{ holder() }}</b>
+      <span>{{ form.value.customerCode || 'Customer code' }}</span>
+      <span>{{ form.value.accountType }} account</span>
+      <span>The account number is created when you open it.</span>
+    </aside>
+    <section class="panel">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label class="wide">Customer
+          <select formControlName="customerCode">
+            <option value="">Select a customer</option>
+            @for (c of customers(); track c.customerCode) { <option [value]="c.customerCode">{{ c.customerCode }}, {{ c.firstName }} {{ c.lastName }}</option> }
+          </select>
+        </label>
+        <div class="choice wide">
+          <label><input type="radio" value="SAVINGS" formControlName="accountType" />Savings</label>
+          <label><input type="radio" value="CURRENT" formControlName="accountType" />Current</label>
         </div>
-      </div>
-    </div>
-  </form>
+        <div class="acts">
+          <button type="button" class="go soft" (click)="form.reset()">Reset</button>
+          <button type="submit" class="go" [disabled]="saving()">{{ saving() ? 'Opening' : 'Open account' }}</button>
+        </div>
+      </form>
+    </section>
+  </div>
 
-  <hr />
-  <app-data-table
-    [rowData]="accountList"
-    [columnDefs]="accountColumns"
-    [defaultColDef]="defaultColDef"
-    [pagination]="true"
-    [paginationPageSize]="10"
-    rowSelection="multiple"
-    (selectionChanged)="onSelectionChanged($event)"
-  >
-  </app-data-table>
-</app-page-card>
+  <h2 style="margin-top: 22px">Accounts</h2>
+  @for (a of accounts(); track a.accountNumber) {
+    <article class="item">
+      <div class="who"><i>{{ a.customerName?.charAt(0) }}</i><span><b>{{ a.customerName }}</b><small>{{ a.customerCode }}</small></span></div>
+      <div>{{ a.accountNumber }}<small>{{ a.accountType }}</small></div>
+      <div><small>Balance</small><b>₹{{ a.balance }}</b></div>
+      <div><small>Opened</small>{{ a.createdAt?.toString()?.slice(0, 10) }}</div>
+      <span class="tag">{{ a.status }}</span>
+    </article>
+  } @empty { <p>No accounts to show.</p> }
+</div>

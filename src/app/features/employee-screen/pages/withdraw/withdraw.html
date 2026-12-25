@@ -1,47 +1,43 @@
-<app-page-header title="Cash Withdrawal" subtitle="Withdraw money from customer account">
-</app-page-header>
+<div class="v2">
+  <header class="hero"><div><h1>Cash withdrawal</h1><p>Withdraw money from a customer account</p></div></header>
 
-<app-page-card>
-  <form [formGroup]="withdrawForm" (ngSubmit)="submit()">
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <app-form-select
-          label="Account Number"
-          formControlName="accountNumber"
-          [options]="accountOptions()"
-        >
-        </app-form-select>
+  <div class="split">
+    <aside class="pass">
+      <span>Withdrawal slip</span>
+      <b>{{ account()?.customerName || 'Select an account' }}</b>
+      <span>{{ account()?.accountNumber || 'Account number' }}</span>
+      <div class="slip">
+        <div><span>Current balance</span><span>{{ account() ? inr(account()?.balance) : '-' }}</span></div>
+        <div><span>Withdraw</span><span>- {{ inr(form.value.amount) }}</span></div>
+        <div class="total"><span>New balance</span><span>{{ account() ? inr(after()) : '-' }}</span></div>
       </div>
+    </aside>
 
-      <div class="col-lg-6">
-        <app-form-field label="Withdrawal Amount" type="number" formControlName="amount">
-        </app-form-field>
-      </div>
-
-      <div class="col-lg-12">
-        <label class="form-label"> Remarks </label>
-
-        <textarea
-          class="form-control remarks-box"
-          rows="4"
-          maxlength="200"
-          placeholder="Enter withdrawal remarks"
-          formControlName="remarks"
-        >
-        </textarea>
-      </div>
-
-      <div class="col-12">
-        <hr />
-      </div>
-
-      <div class="col-12">
-        <div class="action-buttons">
-          <button type="button" class="btn-cancel" (click)="withdrawForm.reset()">Cancel</button>
-
-          <button type="submit" class="btn-save">Withdraw</button>
+    <section class="panel">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label class="wide">Account
+          <select formControlName="accountNumber">
+            <option value="">Select an account</option>
+            @for (a of accounts(); track a.accountNumber) { <option [value]="a.accountNumber">{{ a.accountNumber }}, {{ a.customerName }}</option> }
+          </select>
+        </label>
+        <label class="wide">Amount (₹)
+          <input class="big" type="number" min="1" formControlName="amount" placeholder="0" />
+        </label>
+        <div class="wide chips">
+          @for (q of quick; track q) { <button type="button" (click)="form.controls.amount.setValue(q)">{{ inr(q) }}</button> }
         </div>
-      </div>
-    </div>
-  </form>
-</app-page-card>
+        <label class="wide">Remarks
+          <textarea rows="3" maxlength="200" formControlName="remarks" placeholder="For example, cash withdrawal at counter"></textarea>
+          <small>{{ form.value.remarks?.length ?? 0 }} of 200 characters</small>
+        </label>
+        @if (short()) { <p class="wide err" role="alert">The amount is more than the available balance.</p> }
+        <div class="acts">
+          @if (form.touched && form.invalid) { <span class="err" role="alert">Choose an account, enter at least ₹1 and add remarks.</span> }
+          <button type="button" class="go soft" (click)="form.reset()">Cancel</button>
+          <button type="submit" class="go" [disabled]="saving() || short()">{{ saving() ? 'Withdrawing' : 'Withdraw ' + inr(form.value.amount) }}</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>

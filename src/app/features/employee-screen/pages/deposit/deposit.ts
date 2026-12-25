@@ -1,87 +1,67 @@
-import { Account_url_api, Transaction_url_api } from '../../../../core/globals/global-api';
-import { Loading } from '../../../../shared/components/loading/loading';
-import { Component, inject, Inject, OnInit, signal } from '@angular/core';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { PageCard } from '../../../../shared/components/page-card/page-card';
-import { FormSelect } from '../../../../shared/components/form/form-select/form-select';
-import { FormField } from '../../../../shared/components/form/form-field/form-field';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators as V } from '@angular/forms';
 import { CommonService } from '../../../../core/globals/common.service';
-import { finalize, single } from 'rxjs';
-import { IAccountResponse } from '../../../../core/models/response';
-import { ReactiveFormsModule } from '@angular/forms';
+import { Account_url_api, Transaction_url_api } from '../../../../core/globals/global-api';
 import { GlobalMessage } from '../../../../core/globals/global-message.';
+import { IAccountResponse } from '../../../../core/models/response';
 
 @Component({
   selector: 'app-deposit',
-  imports: [PageHeader, PageCard, FormSelect, FormField, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './deposit.html',
   styleUrl: './deposit.scss',
-  standalone: true,
 })
 export class Deposit implements OnInit {
-  private formbuilder = inject(FormBuilder);
-  private commonService = inject(CommonService);
+  private api = inject(CommonService);
   private message = inject(GlobalMessage);
+  accounts = signal<IAccountResponse[]>([]);
+  saving = signal(false);
+  quick = [500, 1000, 5000, 10000];
 
-  loading = false;
-  accountOptions = signal<{ label: string; value: string }[]>([]);
+  form = new FormGroup({
+    accountNumber: new FormControl('', { nonNullable: true, validators: V.required }),
+    amount: new FormControl<number | null>(null, [V.required, V.min(1)]),
+    remarks: new FormControl('', { nonNullable: true, validators: [V.required, V.maxLength(200)] }),
+  });
 
-  depositForm!: FormGroup;
+  ngOnInit() {
+    this.load();
+  }
 
-  constructor() {}
-
-  ngOnInit(): void {
-    this.depositForm = this.formbuilder.group({
-      accountNumber: ['', Validators.required],
-      amount: [null, [Validators.required, Validators.min(1)]],
-      remarks: ['', [Validators.required, Validators.maxLength(200)]],
+  load() {
+    this.api.get<IAccountResponse[]>(Account_url_api.listAccount).subscribe({
+      next: (r) => this.accounts.set(r),
+      error: () => this.message.Show_error('Unable to load accounts'),
     });
-
-    this.getAccounts();
   }
 
-  getAccounts() {
-    this.loading = true;
-    this.commonService
-      .get<IAccountResponse[]>(Account_url_api.listAccount)
-      .pipe(finalize(() => (this.loading = false)))
-      .subscribe({
-        next: (res) => {
-          this.accountOptions.set(
-            res.map((account) => ({
-              label: `${account.accountNumber} - ${account.customerName}`,
-              value: account.accountNumber,
-            })),
-          );
-        },
-        error: () => {
-          this.message.Show_error('Unable to load accounts');
-        },
-      });
+  account() {
+    return this.accounts().find((a) => a.accountNumber === this.form.value.accountNumber);
   }
+
+  after() {
+    return Number(this.account()?.balance ?? 0) + Number(this.form.value.amount ?? 0);
+  }
+
+  inr = (v: unknown) => '₹' + Number(v ?? 0).toLocaleString('en-IN');
 
   submit() {
-    if (this.depositForm.invalid) {
-      this.depositForm.markAllAsTouched();
-      this.message.Show_message('Please fill all required fields');
-      return;
-    }
-
-    this.loading = true;
-
-    this.commonService
-      .post(Transaction_url_api.deposit, this.depositForm.getRawValue())
-      .pipe(finalize(() => (this.loading = false)))
-      .subscribe({
-        next: () => {
-          this.message.Show_message('Amount deposited successfully');
-
-          this.depositForm.reset();
-        },
-        error: () => {
-          this.message.Show_error('Unable to deposit amount');
-        },
-      });
+    this.form.markAllAsTouched();
+    if (this.form.invalid || this.saving()) return;
+    this.saving.set(true);
+    this.api.post(Transaction_url_api.deposit, this.form.getRawValue()).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.form.reset();
+        this.load();
+        this.message.Show_message('Amount deposited successfully');
+      },
+      error: (e) => {
+        this.saving.set(false);
+        this.message.Show_error(
+          e.error?.message ?? 'Deposit not confirmed. Check the account balance before retrying.',
+        );
+      },
+    });
   }
 }

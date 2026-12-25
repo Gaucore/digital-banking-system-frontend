@@ -1,8 +1,17 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { LayoutService } from '../../../core/services/layout.service';
 import { TokenStorageService } from '../../../core/storage/token-storage.service';
-import { Router } from '@angular/router';
-import { DialogService } from '../dialogs/dialog.service';
+import { CommonService } from '../../../core/globals/common.service';
+import { Profile_url } from '../../../core/globals/global-api';
+
+// employees send fullName, customers send firstName and lastName
+interface UserProfile {
+  fullName?: string;
+  firstName?: string;
+  lastName?: string;
+  username?: string;
+}
 
 @Component({
   selector: 'app-navbar',
@@ -11,33 +20,50 @@ import { DialogService } from '../dialogs/dialog.service';
   styleUrl: './navbar.scss',
 })
 export class Navbar implements OnInit {
-  // layoutService = Inject(LayoutService);
+  layoutService = inject(LayoutService);
+  private tokenStorage = inject(TokenStorageService);
+  private router = inject(Router);
+  private api = inject(CommonService);
+
+  private role = this.tokenStorage.getRole() ?? '';
+  roleLabel = this.role.charAt(0) + this.role.slice(1).toLowerCase();
+  profilePage = (
+    { EMPLOYEE: '/employee/profile', CUSTOMER: '/customer/profile' } as Record<string, string>
+  )[this.role];
+
+  name = signal('');
   profileMenuOpen = false;
-
-  imageUrl: string = '';
-
-  constructor(
-    public layoutService: LayoutService,
-    private tokenStorage: TokenStorageService,
-    private router: Router,
-    private dialogService: DialogService,
-  ) {}
+  imageUrl = 'assets/images/user.png';
 
   ngOnInit(): void {
-    this.imageUrl = 'assets/images/user.png';
-  }
-
-  logout(): void {
-    // this.dialogService.confirm('Logout', 'Do you want to logout?', 'Logout');
-    this.tokenStorage.clear();
-    this.router.navigate(['/login']);
+    const url = Profile_url[this.role];
+    if (!url) {
+      this.name.set(this.roleLabel); // no profile API for this role
+      return;
+    }
+    this.api.get<UserProfile>(url).subscribe({
+      next: (p) =>
+        this.name.set(
+          p.fullName ||
+            `${p.firstName ?? ''} ${p.lastName ?? ''}`.trim() ||
+            p.username ||
+            this.roleLabel,
+        ),
+      error: () => this.name.set(this.roleLabel),
+    });
   }
 
   toggleProfileMenu(): void {
     this.profileMenuOpen = !this.profileMenuOpen;
   }
 
-  gotoProfile(){
-    this.router.navigate(['/employee/profile'])
+  gotoProfile(): void {
+    this.profileMenuOpen = false;
+    this.router.navigate([this.profilePage]);
+  }
+
+  logout(): void {
+    this.tokenStorage.clear();
+    this.router.navigate(['/login']);
   }
 }

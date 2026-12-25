@@ -1,61 +1,32 @@
-  <app-page-card>
-    <div class="card-header d-flex align-items-center gap-2 mb-4">
-      <span class="material-icons text-primary">person_add</span>
-      <h5 class="mb-0">Customer Information</h5>
-    </div>
-
-    <form [formGroup]="customerForm" (ngSubmit)="createCustomer()">
-      <div class="row g-3">
-        <div class="col-lg-6">
-          <app-form-field label="First Name" prefixIcon="person" formControlName="firstName">
-          </app-form-field>
+<div class="v2">
+  <header class="hero"><div><h1>Add customer</h1><p>All fields are required</p></div></header>
+  <div class="split">
+    <aside class="pass">
+      <span>New customer</span>
+      <b>{{ form.value.firstName || 'First' }} {{ form.value.lastName || 'Last' }}</b>
+      <span>{{ form.value.email || 'Email address' }}</span>
+      <span>{{ form.value.phone || 'Mobile number' }}</span>
+      <span>{{ form.value.address || 'Address' }}</span>
+    </aside>
+    <section class="panel">
+      <form [formGroup]="form" (ngSubmit)="createCustomer()">
+        @for (f of fields; track f[0]) {
+          <label>{{ f[1] }}<input [type]="f[2]" [formControlName]="f[0]" [attr.max]="f[2] === 'date' ? today : null" /></label>
+        }
+        <label>Gender
+          <select formControlName="gender">
+            <option value="">Select gender</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </label>
+        <label class="wide">Address<input formControlName="address" /></label>
+        <div class="acts">
+          <button type="button" class="go soft" (click)="form.reset()">Reset</button>
+          <button type="submit" class="go" [disabled]="saving()">{{ saving() ? 'Creating' : 'Create customer' }}</button>
         </div>
-
-        <div class="col-lg-6">
-          <app-form-field label="Last Name" prefixIcon="person" formControlName="lastName">
-          </app-form-field>
-        </div>
-
-        <div class="col-lg-6">
-          <app-form-field label="Email" type="email" prefixIcon="mail" formControlName="email">
-          </app-form-field>
-        </div>
-
-        <div class="col-lg-6">
-          <app-form-field label="Phone Number" type="tel" prefixIcon="call" formControlName="phone">
-          </app-form-field>
-        </div>
-
-        <div class="col-lg-6">
-          <app-form-field
-            label="Date of Birth"
-            type="date"
-            prefixIcon="calendar_month"
-            formControlName="dateOfBirth"
-          >
-          </app-form-field>
-        </div>
-
-        <div class="col-lg-6">
-          <app-form-select
-            label="Gender"
-            prefixIcon="wc"
-            [options]="genderOptions"
-            formControlName="gender"
-          >
-          </app-form-select>
-        </div>
-
-        <div class="col-12">
-          <app-form-field label="Address" prefixIcon="home" formControlName="address">
-          </app-form-field>
-        </div>
-      </div>
-
-      <div class="d-flex justify-content-end gap-3 mt-4 pt-3 border-top">
-        <button type="button" class="btn btn-outline-secondary px-4" (click)="reset()">Reset</button>
-
-        <button type="submit" class="btn btn-primary px-4">Create Customer</button>
-      </div>
-    </form>
-  </app-page-card>
+      </form>
+    </section>
+  </div>
+</div>

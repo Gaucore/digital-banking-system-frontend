@@ -1,4 +1,20 @@
-<app-page-card>
-  <app-page-header title="Customer list"></app-page-header>
-  <app-data-table [columnDefs]="customerColumns" [rowData]="customerList"> </app-data-table>
-</app-page-card>
+<div class="v2">
+  <header class="hero">
+    <div><h1>Customers</h1><p>{{ customers().length }} registered</p></div>
+  </header>
+  <input type="search" placeholder="Search name, code, email or mobile" aria-label="Search customers"
+    (input)="query.set($any($event.target).value)" />
+  <a class="tag" routerLink="/employee/customers/add">+ Add customer</a>
+
+  @for (c of rows().slice(0, limit()); track c.customerCode) {
+    <article class="item">
+      <div class="who"><i>{{ c.firstName.charAt(0) }}</i><span><b>{{ c.firstName }} {{ c.lastName }}</b><small>{{ c.customerCode }}, {{ c.gender }}</small></span></div>
+      <div>{{ c.email }}<small>{{ c.phone }}</small></div>
+      <div>{{ c.address }}<small>Born {{ c.dateOfBirth | date: 'dd MMM yyyy' }}</small></div>
+      <div><small>Joined</small>{{ c.createdAt | date: 'dd MMM yyyy' }}</div>
+      <span class="tag">{{ c.status }}</span>
+    </article>
+  } @empty { <p>{{ state() }}</p> }
+
+  @if (rows().length > limit()) { <button type="button" class="go soft" (click)="limit.set(limit() + 20)">Show more</button> }
+</div>

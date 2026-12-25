@@ -1,89 +1,70 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { PageCard } from '../../../../shared/components/page-card/page-card';
-import { FormSelect } from '../../../../shared/components/form/form-select/form-select';
-import { FormField } from '../../../../shared/components/form/form-field/form-field';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators as V } from '@angular/forms';
 import { CommonService } from '../../../../core/globals/common.service';
-import { IAccountResponse } from '../../../../core/models/response';
 import { Account_url_api, Transaction_url_api } from '../../../../core/globals/global-api';
-import { finalize } from 'rxjs';
-import { TransferRequest } from '../../../../core/models/request';
 import { GlobalMessage } from '../../../../core/globals/global-message.';
+import { IAccountResponse } from '../../../../core/models/response';
+
+const text = (...v: any[]) => new FormControl('', { nonNullable: true, validators: [V.required, ...v] });
 
 @Component({
   selector: 'app-transfer',
-  imports: [PageHeader, PageCard, FormSelect, FormField, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './transfer.html',
-  styleUrl: './transfer.scss',
+  styleUrl:'./transfer.scss',
 })
 export class Transfer implements OnInit {
-  private formbuilder = inject(FormBuilder);
-  private commonService = inject(CommonService);
+  private api = inject(CommonService);
   private message = inject(GlobalMessage);
+  accounts = signal<IAccountResponse[]>([]);
+  saving = signal(false);
 
-  transferForm!: FormGroup;
-  accountOptions = signal<{ label: string; value: string }[]>([]);
-  loading = false;
+  form = new FormGroup({
+    fromAccountNumber: text(),
+    toAccountNumber: text(),
+    amount: new FormControl<number | null>(null, [V.required, V.min(1)]),
+    remarks: text(V.maxLength(200)),
+  });
 
-  constructor() {}
+  ngOnInit() {
+    this.load();
+  }
 
-  ngOnInit(): void {
-    this.transferForm = this.formbuilder.group({
-      fromAccountNumber: ['', Validators.required],
-      toAccountNumber: ['', Validators.required],
-      amount: [null, [Validators.required, Validators.min(1)]],
-      remarks: ['', [Validators.required, Validators.maxLength(200)]],
+  load() {
+    this.api.get<IAccountResponse[]>(Account_url_api.listAccount).subscribe({
+      next: (r) => this.accounts.set(r),
+      error: () => this.message.Show_error('Unable to load accounts'),
     });
-
-    this.getAccounts();
   }
 
-  getAccounts() {
-    this.loading = true;
-
-    this.commonService
-      .get<IAccountResponse[]>(Account_url_api.listAccount)
-      .pipe(finalize(() => (this.loading = false)))
-      .subscribe({
-        next: (res) => {
-          this.accountOptions.set(
-            res.map((account) => ({
-              label: `${account.accountNumber} - ${account.customerName}`,
-              value: account.accountNumber,
-            })),
-          );
-        },
-        error: () => {
-          this.message.Show_error('Unable to load accounts');
-        },
-      });
+  find(number?: string) {
+    return this.accounts().find((a) => a.accountNumber === number);
   }
+
+  problem() {
+    const { fromAccountNumber, toAccountNumber, amount } = this.form.value;
+    if (fromAccountNumber && fromAccountNumber === toAccountNumber) return 'Choose two different accounts.';
+    const from = this.find(fromAccountNumber);
+    return from && Number(amount ?? 0) > Number(from.balance) ? 'The amount is more than the available balance.' : '';
+  }
+
+  inr = (v: unknown) => '₹' + Number(v ?? 0).toLocaleString('en-IN');
 
   submit() {
-    if (this.transferForm.invalid) {
-      this.transferForm.markAllAsTouched();
-      this.message.Show_message('Please fill all required fields');
-      return;
-    }
-
-    let jsonin = {
-      ...this.transferForm.value,
-    };
-
-    this.loading = true;
-
-    this.commonService
-      .post(Transaction_url_api.transfer, jsonin)
-      .pipe(finalize(() => (this.loading = false)))
-      .subscribe({
-        next: () => {
-          this.message.Show_message('Amount Transfer successfully');
-          this.transferForm.reset();
-        },
-        error: () => {
-          this.message.Show_error('Unable to withdraw amount');
-        },
-      });
+    this.form.markAllAsTouched();
+    if (this.form.invalid || this.problem() || this.saving()) return;
+    this.saving.set(true);
+    this.api.post(Transaction_url_api.transfer, this.form.getRawValue()).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.form.reset();
+        this.load();
+        this.message.Show_message('Amount transferred successfully');
+      },
+      error: (e) => {
+        this.saving.set(false);
+        this.message.Show_error(e.error?.message ?? 'Transfer not confirmed. Check both account balances before retrying.');
+      },
+    });
   }
 }

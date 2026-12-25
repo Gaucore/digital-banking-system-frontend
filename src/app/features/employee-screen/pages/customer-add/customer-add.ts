@@ -1,74 +1,43 @@
-import { Component, OnInit } from '@angular/core';
-import { PageHeader } from '../../../../shared/components/page-header/page-header';
-import { PageCard } from '../../../../shared/components/page-card/page-card';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FormField } from '../../../../shared/components/form/form-field/form-field';
-import { FormSelect } from '../../../../shared/components/form/form-select/form-select';
+import { Component, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators as V } from '@angular/forms';
 import { CommonService } from '../../../../core/globals/common.service';
 import { Cust_url } from '../../../../core/globals/global-api';
-import { ICustomerResponse } from '../../../../core/models/response';
-import { ToastrService } from 'ngx-toastr';
 import { GlobalMessage } from '../../../../core/globals/global-message.';
+
+const text = (...v: any[]) => new FormControl('', { nonNullable: true, validators: [V.required, ...v] });
 
 @Component({
   selector: 'app-customer-add',
-  imports: [PageHeader, PageCard, ReactiveFormsModule, FormField, FormSelect],
-  standalone: true,
+  imports: [ReactiveFormsModule],
   templateUrl: './customer-add.html',
   styleUrl: './customer-add.scss',
 })
-export class CustomerAdd implements OnInit {
-  customerForm!: FormGroup;
+export class CustomerAdd {
+  private api = inject(CommonService);
+  private message = inject(GlobalMessage);
+  saving = signal(false);
+  today = new Date().toISOString().slice(0, 10);
 
-  constructor(
-    private formbuilder: FormBuilder,
-    private commonService: CommonService,
-    private toastr: ToastrService,
-    private message: GlobalMessage,
-  ) {}
+  form = new FormGroup({
+    firstName: text(), lastName: text(), email: text(V.email), phone: text(V.pattern(/^[6-9]\d{9}$/)),
+    dateOfBirth: text(), gender: text(), address: text(),
+  });
 
-  ngOnInit(): void {
-    this.customerForm = this.formbuilder.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      phone: ['', Validators.required],
-      dateOfBirth: ['', Validators.required],
-      gender: ['', Validators.required],
-      address: ['', Validators.required],
-    });
-  }
+  fields = [
+    ['firstName', 'First name', 'text'], ['lastName', 'Last name', 'text'], ['email', 'Email', 'email'],
+    ['phone', 'Mobile number (10 digits)', 'tel'], ['dateOfBirth', 'Date of birth', 'date'],
+  ];
 
   createCustomer() {
-    if (this.customerForm.invalid) {
-      this.customerForm.markAllAsTouched();
-
-      this.message.Show_message('Please fill all required fields');
-
+    this.form.markAllAsTouched();
+    if (this.form.invalid || this.form.controls.dateOfBirth.value >= this.today) {
+      this.message.Show_message('Check the highlighted fields. Date of birth must be in the past.');
       return;
     }
-
-    this.commonService
-      .post<ICustomerResponse>(Cust_url.addCustomer, this.customerForm.value)
-      .subscribe({
-        next: (res) => {
-          this.message.Show_message('Customer created successfully');
-          this.customerForm.reset();
-        },
-
-        error: (err) => {
-          this.message.Show_error('Unable to create customer');
-        },
-      });
+    this.saving.set(true);
+    this.api.post(Cust_url.addCustomer, this.form.getRawValue()).subscribe({
+      next: () => { this.saving.set(false); this.form.reset(); this.message.Show_message('Customer created successfully'); },
+      error: (e) => { this.saving.set(false); this.message.Show_error(e.error?.message ?? 'Unable to create customer'); },
+    });
   }
-
-  reset() {
-    this.customerForm.reset();
-  }
-
-  genderOptions = [
-    { label: 'Male', value: 'MALE' },
-    { label: 'Female', value: 'FEMALE' },
-    { label: 'Other', value: 'OTHER' },
-  ];
 }

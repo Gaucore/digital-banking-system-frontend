@@ -1,153 +1,59 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { finalize } from 'rxjs';
-
-import { PageHeader } from '../../../shared/components/page-header/page-header';
-import { PageCard } from '../../../shared/components/page-card/page-card';
-import { FormSelect } from '../../../shared/components/form/form-select/form-select';
-
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonService } from '../../../core/globals/common.service';
-import { Cust_url, Account_url_api } from '../../../core/globals/global-api';
-import { IAccountResponse, ICustomerResponse } from '../../../core/models/response';
-import { ColDef } from 'ag-grid-community';
-import { DataTable } from '../../../shared/components/data-table/data-table';
+import { Account_url_api, Cust_url } from '../../../core/globals/global-api';
 import { GlobalMessage } from '../../../core/globals/global-message.';
+import { IAccountResponse, ICustomerResponse } from '../../../core/models/response';
 
 @Component({
   selector: 'app-open-account',
-  standalone: true,
-  imports: [ReactiveFormsModule, PageHeader, PageCard, FormSelect, DataTable],
+  imports: [ReactiveFormsModule],
   templateUrl: './open-account.html',
   styleUrl: './open-account.scss',
 })
 export class OpenAccount implements OnInit {
-  private fb = inject(FormBuilder);
-  private commonService = inject(CommonService);
+  private api = inject(CommonService);
   private message = inject(GlobalMessage);
+  customers = signal<ICustomerResponse[]>([]);
+  accounts = signal<IAccountResponse[]>([]);
+  saving = signal(false);
 
-  openAccountForm!: FormGroup;
+  form = new FormGroup({
+    customerCode: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    accountType: new FormControl('SAVINGS', { nonNullable: true }),
+  });
 
-  loading = signal(false);
-  accountList: IAccountResponse[] = [];
-
-  customerOptions = signal<{ label: string; value: string }[]>([]);
-
-  accountTypeOptions = [
-    { label: 'Savings', value: 'SAVINGS' },
-    { label: 'Current', value: 'CURRENT' },
-  ];
-
-  ngOnInit(): void {
-    this.openAccountForm = this.fb.group({
-      customerCode: ['', Validators.required],
-      accountType: ['SAVINGS', Validators.required],
+  ngOnInit() {
+    this.api.get<ICustomerResponse[]>(Cust_url.ListCustomer).subscribe({
+      next: (r) => this.customers.set(r),
+      error: () => this.message.Show_error('Unable to load customers'),
     });
-
-    this.getCustomer();
-    this.getAccounts();
+    this.load();
   }
 
-  defaultColDef: ColDef = {
-    sortable: true,
-    filter: true,
-    floatingFilter: true,
-    resizable: true,
-  };
-
-  accountColumns: ColDef[] = [
-    {
-      headerCheckboxSelection: true,
-      checkboxSelection: true,
-      width: 60,
-      pinned: 'left',
-    },
-    {
-      field: 'accountNumber',
-      headerName: 'Account Number',
-    },
-    {
-      field: 'customerCode',
-    },
-    {
-      field: 'customerName',
-    },
-    {
-      field: 'accountType',
-    },
-    {
-      field: 'balance',
-    },
-    {
-      field: 'status',
-    },
-    {
-      field: 'createdAt',
-    },
-  ];
-
-  selectedAccounts: IAccountResponse[] = [];
-
-  onSelectionChanged(rows: IAccountResponse[]) {
-    this.selectedAccounts = rows;
-    console.log(rows);
-  }
-
-  getCustomer() {
-    this.loading.set(true);
-
-    this.commonService
-      .get<ICustomerResponse[]>(Cust_url.ListCustomer)
-      .pipe(finalize(() => this.loading.set(false)))
-      .subscribe({
-        next: (res) => {
-          this.customerOptions.set(
-            res.map((customer) => ({
-              label: `${customer.customerCode} - ${customer.firstName} ${customer.lastName}`,
-              value: customer.customerCode,
-            })),
-          );
-        },
-
-        error: () => {
-          this.message.Show_error('Unable to load customers');
-        },
-      });
-  }
-
-  getAccounts() {
-    this.commonService.get<IAccountResponse[]>(Account_url_api.listAccount).subscribe({
-      next: (res) => {
-        this.accountList = res;
-      },
+  load() {
+    this.api.get<IAccountResponse[]>(Account_url_api.listAccount).subscribe({
+      next: (r) => this.accounts.set(r),
+      error: () => this.message.Show_error('Unable to load accounts'),
     });
+  }
+
+  holder() {
+    const c = this.customers().find((x) => x.customerCode === this.form.value.customerCode);
+    return c ? `${c.firstName} ${c.lastName}` : 'Select a customer';
   }
 
   submit() {
-    if (this.openAccountForm.invalid) {
-      this.openAccountForm.markAllAsTouched();
-
-      this.message.Show_message('Please fill all required fields');
-
-      return;
-    }
-
-    this.loading.set(true);
-
-    this.commonService
-      .post(Account_url_api.openAccount, this.openAccountForm.getRawValue())
-      .pipe(finalize(() => this.loading.set(false)))
-      .subscribe({
-        next: () => {
-          this.message.Show_message('Account opened successfully');
-
-          this.openAccountForm.reset({
-            accountType: 'SAVINGS',
-          });
-        },
-
-        error: () => {
-          this.message.Show_error('Unable to open account');
-        },
-      });
+    if (this.form.invalid || this.saving()) return this.form.markAllAsTouched();
+    this.saving.set(true);
+    this.api.post(Account_url_api.openAccount, this.form.getRawValue()).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.form.reset();
+        this.load();
+        this.message.Show_message('Account opened successfully');
+      },
+      error: (e) => { this.saving.set(false); this.message.Show_error(e.error?.message ?? 'Unable to open account'); },
+    });
   }
 }

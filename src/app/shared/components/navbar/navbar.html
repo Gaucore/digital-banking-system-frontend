@@ -1,46 +1,23 @@
-<!-- <header class="navbar">
-  <div class="left">
-    <button class="menu-btn" (click)="layoutService.toggleSidebar()">☰</button>
-    <span class="title">Digital Banking System</span>
-  </div>
-
-  <div class="right">
-    <input placeholder="Search..." />
-
-    <span class="material-icons notification"> notifications </span>
-
-    <img src="assets/images/user.png" class="avatar" />
-
-    <span>Gautam</span>
-
-    <button class="logout-btn" (click)="logout()">
-      <span class="material-icons">logout</span>
-      Logout
-    </button>
-  </div>
-</header> -->
-
 <header class="navbar">
   <div class="nav-left">
     <button class="menu-btn" (click)="layoutService.toggleSidebar()">
-      <span class="material-icons"> menu </span>
+      <span class="material-icons">menu</span>
     </button>
 
     <div class="page-title">
       <h2>Digital Banking</h2>
-      <span>Welcome Back</span>
+      <span>{{ name() ? 'Welcome back, ' + name() : 'Welcome back' }}</span>
     </div>
   </div>
 
   <div class="nav-right">
     <div class="search-box">
-      <span class="material-icons"> search </span>
-
+      <span class="material-icons">search</span>
       <input type="text" placeholder="Search..." />
     </div>
 
     <div class="icon-btn">
-      <span class="material-icons"> notifications </span>
+      <span class="material-icons">notifications</span>
       <span class="badge">3</span>
     </div>
 
@@ -48,21 +25,22 @@
       <img [src]="imageUrl" alt="User" />
 
       <div class="profile-info">
-        <h5>Gautam</h5>
-        <span>Employee</span>
+        <h5>{{ name() || 'Loading' }}</h5>
+        <span>{{ roleLabel }}</span>
       </div>
 
-      <span class="material-icons">
-        {{ profileMenuOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}
-      </span>
+      <span class="material-icons">{{
+        profileMenuOpen ? 'keyboard_arrow_up' : 'keyboard_arrow_down'
+      }}</span>
 
       @if (profileMenuOpen) {
         <div class="profile-dropdown" (click)="$event.stopPropagation()">
-          <button class="dropdown-item" (click)="gotoProfile()">
-            <span class="material-icons">person</span>
-            My Profile
-          </button>
-
+          @if (profilePage) {
+            <button class="dropdown-item" (click)="gotoProfile()">
+              <span class="material-icons">person</span>
+              My Profile
+            </button>
+          }
           <button class="dropdown-item" (click)="logout()">
             <span class="material-icons">logout</span>
             Logout

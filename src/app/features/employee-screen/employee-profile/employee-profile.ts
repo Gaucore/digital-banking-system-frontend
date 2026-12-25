@@ -1,46 +1,34 @@
-
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { JsonPipe } from '@angular/common';
-import { PageCard } from '../../../shared/components/page-card/page-card';
-import { PageHeader } from '../../../shared/components/page-header/page-header';
+import { DatePipe } from '@angular/common';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonService } from '../../../core/globals/common.service';
 import { Employees_url } from '../../../core/globals/global-api';
 import { EmployeeResponse } from '../../../core/models/response';
 
 @Component({
   selector: 'app-employee-profile',
-  imports: [PageCard, PageHeader, JsonPipe],
+  imports: [DatePipe],
   templateUrl: './employee-profile.html',
   styleUrl: './employee-profile.scss',
-  standalone: true,
 })
 export class EmployeeProfile implements OnInit {
-  employee = {} as EmployeeResponse;
+  private api = inject(CommonService);
+  employee = signal<EmployeeResponse | null>(null);
+  state = signal('Loading profile');
 
-  loading = false;
+  groups = computed(() => {
+    const e = this.employee();
+    return e
+      ? [
+          { title: 'Personal', rows: [['Email', e.email], ['Mobile', e.mobileNumber], ['Address', e.address]] },
+          { title: 'Account', rows: [['Username', e.username], ['Role', e.role], ['Status', e.status]] },
+        ]
+      : [];
+  });
 
-  constructor(
-    private commonService: CommonService,
-    private cdr: ChangeDetectorRef,
-  ) {}
-
-  ngOnInit(): void {
-    this.getProfile();
-  }
-
-  getProfile(): void {
-    this.loading = true;
-
-    this.commonService.get<EmployeeResponse>(Employees_url.profile).subscribe({
-      next: (response) => {
-        this.employee = response;
-        console.log(this.employee);
-        this.cdr.detectChanges();
-        this.loading = false;
-      },
-      error: () => {
-        this.loading = false;
-      },
+  ngOnInit() {
+    this.api.get<EmployeeResponse>(Employees_url.profile).subscribe({
+      next: (r) => this.employee.set(r),
+      error: () => this.state.set('Profile could not load. Refresh to try again.'),
     });
   }
 }

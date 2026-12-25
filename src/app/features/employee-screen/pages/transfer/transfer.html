@@ -1,55 +1,44 @@
-<app-page-header title="Fund Transfer" subtitle="Transfer money between bank accounts">
-</app-page-header>
+<div class="v2">
+  <header class="hero"><div><h1>Fund transfer</h1><p>Transfer money between bank accounts</p></div></header>
 
-<app-page-card>
-  <form [formGroup]="transferForm" (ngSubmit)="submit()">
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <app-form-select
-          label="From Account"
-          formControlName="fromAccountNumber"
-          [options]="accountOptions()"
-        >
-        </app-form-select>
+  <div class="split">
+    <aside class="pass">
+      <span>Transfer slip</span>
+      <span>From</span>
+      <b>{{ find(form.value.fromAccountNumber)?.customerName || 'Select sender' }}</b>
+      <span>{{ form.value.fromAccountNumber }}</span>
+      <span>To</span>
+      <b>{{ find(form.value.toAccountNumber)?.customerName || 'Select receiver' }}</b>
+      <span>{{ form.value.toAccountNumber }}</span>
+      <div class="slip">
+        <div><span>Available</span><span>{{ find(form.value.fromAccountNumber) ? inr(find(form.value.fromAccountNumber)?.balance) : '-' }}</span></div>
+        <div class="total"><span>Transfer</span><span>{{ inr(form.value.amount) }}</span></div>
       </div>
+    </aside>
 
-      <div class="col-lg-6">
-        <app-form-select
-          label="To Account"
-          formControlName="toAccountNumber"
-          [options]="accountOptions()"
-        >
-        </app-form-select>
-      </div>
-
-      <div class="col-lg-6">
-        <app-form-field label="Transfer Amount" type="number" formControlName="amount">
-        </app-form-field>
-      </div>
-
-      <div class="col-lg-6">
-        <label class="form-label"> Remarks </label>
-
-        <textarea
-          class="form-control remarks-box"
-          rows="4"
-          maxlength="200"
-          placeholder="Enter remarks"
-          formControlName="remarks"
-        ></textarea>
-      </div>
-
-      <div class="col-12">
-        <hr />
-      </div>
-
-      <div class="col-12">
-        <div class="action-buttons">
-          <button type="button" class="btn-cancel" (click)="transferForm.reset()">Cancel</button>
-
-          <button type="submit" class="btn-save">Transfer</button>
+    <section class="panel">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label>From account
+          <select formControlName="fromAccountNumber">
+            <option value="">Select an account</option>
+            @for (a of accounts(); track a.accountNumber) { <option [value]="a.accountNumber">{{ a.accountNumber }}, {{ a.customerName }}</option> }
+          </select>
+        </label>
+        <label>To account
+          <select formControlName="toAccountNumber">
+            <option value="">Select an account</option>
+            @for (a of accounts(); track a.accountNumber) { <option [value]="a.accountNumber">{{ a.accountNumber }}, {{ a.customerName }}</option> }
+          </select>
+        </label>
+        <label class="wide">Amount (₹)<input class="big" type="number" min="1" formControlName="amount" placeholder="0" /></label>
+        <label class="wide">Remarks<textarea rows="3" maxlength="200" formControlName="remarks" placeholder="For example, house rent"></textarea></label>
+        @if (problem()) { <p class="wide err" role="alert">{{ problem() }}</p> }
+        <div class="acts">
+          @if (form.touched && form.invalid) { <span class="err">Choose both accounts, enter at least ₹1 and add remarks.</span> }
+          <button type="button" class="go soft" (click)="form.reset()">Cancel</button>
+          <button type="submit" class="go" [disabled]="saving() || problem()">{{ saving() ? 'Transferring' : 'Transfer ' + inr(form.value.amount) }}</button>
         </div>
-      </div>
-    </div>
-  </form>
-</app-page-card>
+      </form>
+    </section>
+  </div>
+</div>

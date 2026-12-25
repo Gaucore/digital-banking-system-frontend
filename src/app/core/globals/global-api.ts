@@ -44,6 +44,7 @@ export const Loan_url = {
   disburse: `${API_URL}/employee/loans/disburse`,
   reject: `${API_URL}/employee/loans/reject`,
   close: `${API_URL}/employee/loans/close`,
+  byStatus: (status: string) => `${API_URL}/employee/loans/status/${status}`,
 };
 
 export const CustomerPortal_url = {
@@ -70,4 +71,9 @@ export const CustomerLoan_url = {
     `${CustomerLoan_base}/${encodeURIComponent(loanNumber)}/repayments`,
   certificate: (loanNumber: string) =>
     `${CustomerLoan_base}/${encodeURIComponent(loanNumber)}/closure-certificate`,
+};
+
+export const Profile_url: Record<string, string> = {
+  EMPLOYEE: Employees_url.profile,
+  CUSTOMER: CustomerPortal_url.profile,
 };

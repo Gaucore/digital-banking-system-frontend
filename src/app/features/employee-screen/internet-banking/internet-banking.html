@@ -1,46 +1,22 @@
-<app-page-card>
-  <app-page-header title="Enable Internet Banking" subtitle="Create Customer Login Credentials">
-  </app-page-header>
-  <form [formGroup]="bankingForm" (ngSubmit)="submit()">
-    <div class="row">
-      <div class="col-lg-6 mb-3">
-        <app-form-select
-          label="Customer"
-          formControlName="customerCode"
-          [options]="customerOptions()"
-        >
-        </app-form-select>
+<div class="v2">
+  <header class="hero"><div><h1>Enable internet banking</h1><p>Create login details for a customer</p></div></header>
+  <section class="panel">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>Customer
+        <select formControlName="customerCode">
+          <option value="">Select a customer</option>
+          @for (c of customers(); track c.customerCode) { <option [value]="c.customerCode">{{ c.customerCode }}, {{ c.firstName }} {{ c.lastName }}</option> }
+        </select>
+      </label>
+      <label>Username<input formControlName="username" autocomplete="off" /></label>
+      <label>Password<input #a type="password" formControlName="password" autocomplete="new-password" /></label>
+      <label>Confirm password<input #b type="password" formControlName="confirmPassword" autocomplete="new-password" /></label>
+      <div class="acts">
+        @if (message()) { <span role="status" [class.err]="failed()">{{ message() }}</span> }
+        <button type="button" class="go soft" (click)="a.type = b.type = a.type === 'password' ? 'text' : 'password'">Show or hide passwords</button>
+        <button type="button" class="go soft" (click)="reset()">Reset</button>
+        <button type="submit" class="go" [disabled]="saving()">{{ saving() ? 'Enabling' : 'Enable banking' }}</button>
       </div>
-
-      <div class="col-lg-6 mb-3">
-        <app-form-field label="Username" prefixIcon="person" formControlName="username">
-        </app-form-field>
-      </div>
-
-      <div class="col-lg-6 mb-3">
-        <app-form-field
-          label="Password"
-          type="password"
-          prefixIcon="lock"
-          formControlName="password"
-        >
-        </app-form-field>
-      </div>
-
-      <div class="col-lg-6 mb-3">
-        <app-form-field
-          label="Confirm Password"
-          type="password"
-          prefixIcon="lock_reset"
-          formControlName="confirmPassword"
-        >
-        </app-form-field>
-      </div>
-    </div>
-
-    <div class="form-actions">
-      <button type="button" class="btn btn-outline-secondary" (click)="reset()">Reset</button>
-      <button type="submit" class="btn btn-primary">Enable Banking</button>
-    </div>
-  </form>
-</app-page-card>
+    </form>
+  </section>
+</div>
