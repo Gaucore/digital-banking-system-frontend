@@ -130,7 +130,7 @@ export const routes: Routes = [
       {
         path: 'transactions',
         loadComponent: () =>
-          import('./features/customer-screen/Transactions/Transactions').then(
+          import('./features/customer-screen/transactions/transactions').then(
             (m) => m.MyTransactionsComponent,
           ),
       },
