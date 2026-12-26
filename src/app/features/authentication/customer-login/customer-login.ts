@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { NgxSpinnerComponent, NgxSpinnerService } from 'ngx-spinner';
+import { finalize, timeout } from 'rxjs';
 import { CommonService } from '../../../core/globals/common.service';
 import { TokenStorageService } from '../../../core/storage/token-storage.service';
 import { Login_url } from '../../../core/globals/global-api';
@@ -16,51 +17,56 @@ import { GlobalMessage } from '../../../core/globals/global-message.';
   styleUrl: './customer-login.scss',
 })
 export class CustomerLogin {
-  hidePassword = true;
-  loading = false;
-  loginForm: FormGroup;
+  private commonService = inject(CommonService);
+  private tokenStorage = inject(TokenStorageService);
+  private router = inject(Router);
+  private toastr = inject(ToastrService);
+  private spinner = inject(NgxSpinnerService);
+  private message = inject(GlobalMessage);
 
-  constructor(
-    fb: FormBuilder,
-    private commonService: CommonService,
-    private tokenStorage: TokenStorageService,
-    private router: Router,
-    private toastr: ToastrService,
-    private spinner: NgxSpinnerService,
-    private message: GlobalMessage,
-  ) {
-    this.loginForm = fb.group({
-      username: ['', Validators.required],
-      password: ['', Validators.required],
-    });
-  }
+  hidePassword = true;
+  loading = signal(false);
+  loginForm = inject(FormBuilder).group({
+    username: ['', Validators.required],
+    password: ['', Validators.required],
+  });
 
   login(): void {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
-    this.loading = true;
+    this.loading.set(true);
     this.spinner.show();
 
-    this.commonService.post<LoginResponse>(Login_url.login, this.loginForm.value).subscribe({
-      next: (response) => {
-        this.loading = false;
-        this.spinner.hide();
-        if (response.role !== 'CUSTOMER') {
-          this.toastr.error('Bank staff must use the staff sign in.');
-          return;
-        }
-        this.tokenStorage.saveToken(response.token);
-        this.tokenStorage.saveRole(response.role);
-        this.message.Show_message('Login Successful');
-        this.router.navigate(['/customer/dashboard']);
-      },
-      error: (error) => {
-        this.loading = false;
-        this.spinner.hide();
-        this.toastr.error(error.error?.message ?? 'Invalid Username or Password');
-      },
-    });
+    this.commonService
+      .post<LoginResponse>(Login_url.login, this.loginForm.value)
+      .pipe(
+        timeout(60000),
+        finalize(() => {
+          this.loading.set(false);
+          this.spinner.hide();
+        }),
+      )
+      .subscribe({
+        next: (response) => {
+          if (response.role !== 'CUSTOMER') {
+            this.toastr.error('Bank staff must use the staff sign in.');
+            return;
+          }
+          this.tokenStorage.saveToken(response.token);
+          this.tokenStorage.saveRole(response.role);
+          this.message.Show_message('Login Successful');
+          this.router.navigate(['/customer/dashboard']);
+        },
+        error: (error) => {
+          const offline = error.status === 0 || error.name === 'TimeoutError';
+          this.toastr.error(
+            offline
+              ? 'Cannot reach the bank server. Try again later.'
+              : (error.error?.message ?? 'Invalid Username or Password'),
+          );
+        },
+      });
   }
 }
