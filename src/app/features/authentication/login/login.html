@@ -5,8 +5,6 @@
       <div class="auth-logo"><span class="material-icons">account_balance</span></div>
       <p>Digital Banking</p>
       <h1>Staff Banking Portal</h1>
-      <p class="auth-small">Head Office: your branch address, city</p>
-      <p class="auth-small">Support: your phone number | your email</p>
     </header>
 
     <section class="auth-box">
@@ -67,8 +65,8 @@
           <small class="error">Enter your password.</small>
         }
 
-        <button class="submit" type="submit" [disabled]="loading">
-          {{ loading ? 'Signing in…' : 'Sign in' }}
+        <button class="submit" type="submit" [disabled]="loading()">
+          {{ loading() ? 'Signing in…' : 'Sign in' }}
         </button>
       </form>
 
